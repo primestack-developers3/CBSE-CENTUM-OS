@@ -1,0 +1,4092 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CENTUM – The Board Exam Learning OS | Class 10 CBSE 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       CENTUM DESIGN SYSTEM & CSS3 TOKENS
+       ========================================================================== */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Dark Mode Default */
+      --bg-app: #060913;
+      --bg-surface: #0d1324;
+      --bg-elevated: #131c34;
+      --bg-hover: #1a2645;
+      --bg-glass: rgba(13, 19, 36, 0.85);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.28);
+
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-blue: #3b82f6;
+      --accent-blue-soft: rgba(59, 130, 246, 0.14);
+      --accent-violet: #8b5cf6;
+      --accent-violet-soft: rgba(139, 92, 246, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-rose: #f43f5e;
+      --accent-rose-soft: rgba(244, 63, 94, 0.14);
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --shadow-glow: 0 0 24px rgba(59, 130, 246, 0.18);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --radius-pill: 999px;
+
+      --sidebar-width: 268px;
+      --topbar-height: 68px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html[data-theme="light"] {
+      --bg-app: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --bg-hover: #eef2f7;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --border-subtle: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    code, pre, .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: var(--radius-pill);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.42);
+    }
+
+    /* ==========================================================================
+       LAYOUT SHELL
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .sidebar-header {
+      height: var(--topbar-height);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-violet), var(--accent-emerald));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-group-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      padding: 12px 10px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--transition);
+      text-align: left;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, var(--accent-blue-soft), var(--accent-violet-soft));
+      color: var(--text-primary);
+      font-weight: 600;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+    }
+
+    .nav-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+    }
+
+    .sidebar-footer {
+      padding: 12px;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .student-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--accent-violet), var(--accent-blue));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Main Workspace */
+    .main-wrapper {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      height: var(--topbar-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .page-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-tag {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-violet-soft);
+      color: var(--accent-violet);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .content-area {
+      padding: 24px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 35;
+    }
+
+    /* ==========================================================================
+       CARDS, BUTTONS, BADGES & GRIDS
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition), background-color var(--transition);
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-elevated {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-blue), #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--accent-emerald), #059669);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-violet {
+      background: linear-gradient(135deg, var(--accent-violet), #7c3aed);
+      color: #fff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-hover);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .badge-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
+    .badge-violet { background: var(--accent-violet-soft); color: var(--accent-violet); }
+    .badge-amber { background: var(--accent-amber-soft); color: var(--accent-amber); }
+    .badge-rose { background: var(--accent-rose-soft); color: var(--accent-rose); }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-hover);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .fill-emerald { background: linear-gradient(90deg, #10b981, #34d399); }
+    .fill-blue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .fill-violet { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+    .fill-amber { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+
+    /* Tabs & Pills */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+
+    .tab-btn.active {
+      color: var(--text-primary);
+      background: var(--accent-blue-soft);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    /* Inputs & Forms */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      transition: border-color var(--transition);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* ==========================================================================
+       MODULE-SPECIFIC STYLES
+       ========================================================================== */
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 6px 0 4px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .formula-box {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      margin: 8px 0;
+    }
+
+    .step-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+    }
+
+    /* Interactive Map Grid */
+    .map-stage {
+      position: relative;
+      background: radial-gradient(circle at 30% 25%, rgba(59, 130, 246, 0.14), transparent 55%),
+                  radial-gradient(circle at 75% 70%, rgba(16, 185, 129, 0.12), transparent 55%),
+                  var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      min-height: 310px;
+    }
+
+    .map-pins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .map-pin-btn {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: all var(--transition);
+    }
+
+    .map-pin-btn:hover {
+      border-color: var(--accent-emerald);
+      transform: translateY(-2px);
+    }
+
+    .map-pin-btn.selected {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+    }
+
+    /* Mock Test Palette */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .q-pill {
+      height: 36px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: grid;
+      place-items: center;
+    }
+
+    .q-pill.current { border-color: var(--accent-blue); box-shadow: 0 0 0 2px var(--accent-blue-soft); }
+    .q-pill.answered { background: var(--accent-emerald-soft); color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.4); }
+    .q-pill.review { background: var(--accent-violet-soft); color: var(--accent-violet); border-color: rgba(139, 92, 246, 0.45); }
+
+    /* AI Chat */
+    .chat-box {
+      max-height: 400px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 14px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      white-space: pre-line;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent-blue);
+      color: #fff;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Flashcard */
+    .flashcard-box {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, var(--bg-elevated), var(--bg-surface));
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-emerald);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      font-size: 0.85rem;
+      font-weight: 500;
+      animation: slideIn 0.22s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-backdrop.open {
+        display: block;
+      }
+      .main-wrapper {
+        margin-left: 0;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .content-area {
+        padding: 16px;
+      }
+      .topbar {
+        padding: 0 14px;
+      }
+      .page-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <div>
+            <div class="brand-title">CENTUM</div>
+            <div class="brand-sub">CBSE 2027 • 500/500 OS</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn" style="display:none;" aria-label="Close Menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">Command Centre</div>
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-item-left"><span>📊</span><span>Dashboard</span></span>
+          <span class="nav-badge" id="navOverallPct">0%</span>
+        </button>
+        <button class="nav-item" data-view="planner">
+          <span class="nav-item-left"><span>🗓️</span><span>Study Planner</span></span>
+        </button>
+        <button class="nav-item" data-view="analytics">
+          <span class="nav-item-left"><span>📈</span><span>Analytics</span></span>
+        </button>
+
+        <div class="nav-group-label">CBSE 2026–27 Syllabus</div>
+        <button class="nav-item" data-view="mathematics">
+          <span class="nav-item-left"><span>📐</span><span>Mathematics (041)</span></span>
+          <span class="nav-badge" id="navMathsPct">0%</span>
+        </button>
+        <button class="nav-item" data-view="social-science">
+          <span class="nav-item-left"><span>🌍</span><span>Social Science (087)</span></span>
+          <span class="nav-badge" id="navSstPct">0%</span>
+        </button>
+        <button class="nav-item" data-view="chapter">
+          <span class="nav-item-left"><span>📖</span><span>Chapter Workspace</span></span>
+        </button>
+
+        <div class="nav-group-label">Practice & Mastery</div>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-item-left"><span>🎯</span><span>Question Bank</span></span>
+        </button>
+        <button class="nav-item" data-view="mock-test">
+          <span class="nav-item-left"><span>📝</span><span>Mock Exam Centre</span></span>
+        </button>
+        <button class="nav-item" data-view="ai-tutor">
+          <span class="nav-item-left"><span>🤖</span><span>CBSE AI Tutor</span></span>
+        </button>
+        <button class="nav-item" data-view="revision">
+          <span class="nav-item-left"><span>🧠</span><span>Mistakes & Revision</span></span>
+          <span class="nav-badge" id="navMistakeCount">0</span>
+        </button>
+
+        <div class="nav-group-label">Account & Cloud</div>
+        <button class="nav-item" data-view="profile">
+          <span class="nav-item-left"><span>👤</span><span>Profile & Sync</span></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="student-mini">
+          <div class="avatar" id="sidebarAvatar">AR</div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebarStudentName">Aarav Sharma</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);" id="sidebarSyncStatus">Local Session • Sync Ready</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="mobile-menu-btn" aria-label="Open Navigation">☰</button>
+          <h1 id="topbarTitle" class="page-heading">Dashboard</h1>
+          <span class="page-tag">CBSE 2026–27 • NCERT Aligned</span>
+        </div>
+        <div class="topbar-right">
+          <button id="dailyMissionBtn" class="icon-btn" title="Complete Daily Mission">
+            <span>⚡</span><span id="missionStatusText">Daily Mission</span>
+          </button>
+          <button id="themeToggleBtn" class="icon-btn" title="Toggle Dark/Light Theme">
+            <span id="themeIcon">☀️</span><span>Theme</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ====================================================================
+             1. DASHBOARD VIEW
+             ==================================================================== -->
+        <section id="view-dashboard" class="view-section active">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Board Readiness Command Centre</h2>
+              <p class="section-subtitle">Real-time Class 10 CBSE (2026–27) tracking toward 500/500 — Maths (041) & Social Science (087).</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="continueLearningBtn">▶ Continue Learning</button>
+              <button class="btn btn-emerald" data-jump-view="mock-test">📝 Start Mock Test</button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid-4" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="kpi-label">SYLLABUS COMPLETION</div>
+              <div class="kpi-value" id="kpiSyllabusPct">0%</div>
+              <div class="progress-track" style="margin:8px 0;">
+                <div class="progress-fill fill-blue" id="kpiSyllabusBar" style="width:0%;"></div>
+              </div>
+              <div class="kpi-sub" id="kpiSyllabusDetail">0 of 18 prescribed chapters mastered</div>
+            </div>
+
+            <div class="card">
+              <div class="kpi-label">DAILY STUDY STREAK</div>
+              <div class="kpi-value" id="kpiStreak">0 Days</div>
+              <div class="badge badge-amber" style="margin:6px 0;">🔥 CBSE 2027 Consistency</div>
+              <div class="kpi-sub" id="kpiHours">0.0 hrs logged this week</div>
+            </div>
+
+            <div class="card">
+              <div class="kpi-label">PRACTICE ACCURACY</div>
+              <div class="kpi-value" id="kpiAccuracy">0%</div>
+              <div class="progress-track" style="margin:8px 0;">
+                <div class="progress-fill fill-emerald" id="kpiAccuracyBar" style="width:0%;"></div>
+              </div>
+              <div class="kpi-sub" id="kpiAttempts">0 questions evaluated</div>
+            </div>
+
+            <div class="card">
+              <div class="kpi-label">LATEST MOCK SCORE</div>
+              <div class="kpi-value" id="kpiMockScore">— / 80</div>
+              <div class="badge badge-violet" style="margin:6px 0;">Target: 78+ / 80 per paper</div>
+              <div class="kpi-sub" id="kpiMockMeta">No mock test submitted yet</div>
+            </div>
+          </div>
+
+          <!-- Subject Progress & Daily Mission -->
+          <div class="grid-2" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="section-header" style="margin-bottom:12px;">
+                <div>
+                  <h3 style="font-size:1.05rem; font-weight:700;">Subject Mastery Breakdown</h3>
+                  <p class="section-subtitle">Official CBSE 2026–27 prescribed chapters (deleted topics excluded)</p>
+                </div>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; margin-bottom:6px;">
+                  <span>📐 Mathematics (041) — 14 Chapters</span>
+                  <span id="dashMathsPct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-blue" id="dashMathsBar" style="width:0%;"></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:600; margin-bottom:6px;">
+                  <span>🌍 Social Science (087) — History, Geo, Pol Sci, Econ</span>
+                  <span id="dashSstPct">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill fill-emerald" id="dashSstBar" style="width:0%;"></div>
+                </div>
+              </div>
+
+              <div class="card-elevated" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+                <div>
+                  <div style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">ACTIVE CHAPTER</div>
+                  <div style="font-size:0.95rem; font-weight:700;" id="dashCurrentChapter">Quadratic Equations</div>
+                </div>
+                <button class="btn btn-sm btn-outline" id="openCurrentChapterBtn">Open Chapter →</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-header" style="margin-bottom:12px;">
+                <div>
+                  <h3 style="font-size:1.05rem; font-weight:700;">⚡ Daily Centum Mission</h3>
+                  <p class="section-subtitle">High-yield daily drill for 100/100 board precision</p>
+                </div>
+                <span class="badge badge-emerald" id="missionBadge">Pending</span>
+              </div>
+
+              <div class="card-elevated" style="margin-bottom:14px;">
+                <div style="font-weight:700; font-size:0.92rem; margin-bottom:4px;" id="dailyMissionTitle">
+                  Solve 3 CBSE Competency/PYQ items + Revise 1 Formula & 1 Map Pin
+                </div>
+                <p style="font-size:0.82rem; color:var(--text-secondary);">
+                  Completing your daily mission boosts your streak, adds +0.5h focused study credit, and updates your readiness index.
+                </p>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-emerald" id="completeMissionBtn">✓ Mark Mission Complete</button>
+                <button class="btn btn-outline" data-jump-view="practice">Practice Questions</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weak Chapters & Upcoming Tasks -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="section-header" style="margin-bottom:12px;">
+                <h3 style="font-size:1.02rem; font-weight:700;">⚠️ Priority Weak Chapters</h3>
+                <button class="btn btn-sm btn-outline" data-jump-view="revision">Mistake Log</button>
+              </div>
+              <div id="dashWeakChaptersList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="section-header" style="margin-bottom:12px;">
+                <h3 style="font-size:1.02rem; font-weight:700;">📌 Upcoming Study Tasks</h3>
+                <button class="btn btn-sm btn-outline" data-jump-view="planner">Full Planner</button>
+              </div>
+              <div id="dashTasksList" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             2. MATHEMATICS SYLLABUS VIEW (CBSE 2026-27)
+             ==================================================================== -->
+        <section id="view-mathematics" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Mathematics (Code 041) — CBSE 2026–27</h2>
+              <p class="section-subtitle">All 14 NCERT chapters with formula sheets, geometry/graph labs, HOTS & Narayana Advanced tiers.</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span class="badge badge-blue">7 Units • 80 Marks Theory</span>
+              <span class="badge badge-violet">4 Difficulty Tiers</span>
+            </div>
+          </div>
+
+          <!-- Interactive Maths Labs (Formula Quick Check + Graph/Geometry Visualiser) -->
+          <div class="grid-2" style="margin-bottom:22px;">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">📈 Interactive Quadratic & Linear Graph Lab</h3>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
+                Explore <code>y = ax² + bx + c</code> for Class 10 Polynomials & Quadratic Equations.
+              </p>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px;">
+                <div>
+                  <label style="font-size:0.75rem; font-weight:600;">a: <span id="valA">1</span></label>
+                  <input type="range" id="sliderA" min="-3" max="3" step="0.5" value="1" style="width:100%;" />
+                </div>
+                <div>
+                  <label style="font-size:0.75rem; font-weight:600;">b: <span id="valB">-2</span></label>
+                  <input type="range" id="sliderB" min="-6" max="6" step="1" value="-2" style="width:100%;" />
+                </div>
+                <div>
+                  <label style="font-size:0.75rem; font-weight:600;">c: <span id="valC">-3</span></label>
+                  <input type="range" id="sliderC" min="-6" max="6" step="1" value="-3" style="width:100%;" />
+                </div>
+              </div>
+              <canvas id="mathsGraphCanvas" style="width:100%; height:190px; border-radius:var(--radius-md); background:var(--bg-elevated); border:1px solid var(--border-subtle);"></canvas>
+              <div id="graphDiscriminantInfo" style="margin-top:8px; font-size:0.8rem; color:var(--accent-emerald); font-weight:600;"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">📐 Trigonometry & Thales Ratio Explorer</h3>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
+                Adjust angle θ (15°–75°) to inspect exact sin θ, cos θ, tan θ and right-triangle sides.
+              </p>
+              <div style="margin-bottom:12px;">
+                <label style="font-size:0.78rem; font-weight:600;">Angle θ = <span id="trigAngleVal">30</span>°</label>
+                <input type="range" id="trigAngleSlider" min="15" max="75" step="15" value="30" style="width:100%;" />
+              </div>
+              <div id="trigReadout" class="formula-box" style="margin-bottom:12px;"></div>
+              <button class="btn btn-sm btn-primary" id="quizTrigBtn">⚡ Quick Trigonometry Check</button>
+              <span id="trigQuizFeedback" style="margin-left:10px; font-size:0.82rem; font-weight:600;"></span>
+            </div>
+          </div>
+
+          <!-- Mathematics Chapters List -->
+          <div id="mathsChaptersGrid" class="grid-3"></div>
+        </section>
+
+        <!-- ====================================================================
+             3. SOCIAL SCIENCE SYLLABUS VIEW (History, Geo, Pol Sci, Econ)
+             ==================================================================== -->
+        <section id="view-social-science" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Social Science (Code 087) — CBSE 2026–27</h2>
+              <p class="section-subtitle">Structured across History, Geography, Political Science & Economics with interactive map practice.</p>
+            </div>
+            <span class="badge badge-emerald">4 Disciplines • Map & Case Study Ready</span>
+          </div>
+
+          <!-- Discipline Filter Tabs -->
+          <div class="tab-bar" id="sstDisciplineTabs">
+            <button class="tab-btn active" data-discipline="All">All Disciplines</button>
+            <button class="tab-btn" data-discipline="History">📜 History (India & Contemporary World-II)</button>
+            <button class="tab-btn" data-discipline="Geography">🗺️ Geography (Contemporary India-II)</button>
+            <button class="tab-btn" data-discipline="Political Science">⚖️ Political Science (Democratic Politics-II)</button>
+            <button class="tab-btn" data-discipline="Economics">💹 Economics (Understanding Economic Development)</button>
+          </div>
+
+          <!-- Interactive CBSE Map Practice -->
+          <div class="card map-stage" style="margin-bottom:22px;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+              <div>
+                <span class="badge badge-amber">🗺️ CBSE Map Skill Lab</span>
+                <h3 style="font-size:1.05rem; font-weight:700; margin-top:6px;">Interactive History & Geography Map Identification</h3>
+                <p style="font-size:0.82rem; color:var(--text-secondary);" id="mapPromptText">
+                  Click a location pin below to inspect CBSE board map significance or test your recall.
+                </p>
+              </div>
+              <button class="btn btn-sm btn-emerald" id="startMapChallengeBtn">🎯 Start Map Recall Challenge</button>
+            </div>
+
+            <div class="map-pins-grid" id="mapPinsGrid"></div>
+            <div id="mapFeedbackBox" class="card-elevated" style="margin-top:12px; font-size:0.84rem;">
+              Select any location above to view its NCERT chapter link, historical/geographical importance, and board exam tip.
+            </div>
+          </div>
+
+          <!-- SST Chapters List -->
+          <div id="sstChaptersGrid" class="grid-3"></div>
+        </section>
+
+        <!-- ====================================================================
+             4. CHAPTER WORKSPACE VIEW
+             ==================================================================== -->
+        <section id="view-chapter" class="view-section">
+          <div class="section-header">
+            <div>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="badge badge-blue" id="chapSubjectBadge">Mathematics</span>
+                <span class="badge badge-violet" id="chapUnitBadge">Unit</span>
+              </div>
+              <h2 class="section-title" id="chapTitleHeading" style="margin-top:6px;">Chapter Title</h2>
+              <p class="section-subtitle" id="chapSummaryText">NCERT concept summary and CBSE 2026–27 scope.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <select id="chapterTierSelect" class="select" style="width:auto;">
+                <option value="NCERT">Tier: NCERT</option>
+                <option value="Board">Tier: Board</option>
+                <option value="HOTS">Tier: HOTS</option>
+                <option value="Narayana Advanced">Tier: Narayana Advanced</option>
+              </select>
+              <button class="btn btn-emerald" id="toggleChapterCompleteBtn">✓ Mark Completed</button>
+            </div>
+          </div>
+
+          <div class="tab-bar" id="chapterTabs">
+            <button class="tab-btn active" data-ctab="notes">📘 NCERT Notes & Terms</button>
+            <button class="tab-btn" data-ctab="formulas">🧮 Formulas / Timelines / Maps</button>
+            <button class="tab-btn" data-ctab="examples">✍️ Solved & Step Examples</button>
+            <button class="tab-btn" data-ctab="quiz">⏱️ Timed Chapter Quiz</button>
+          </div>
+
+          <div id="chapterTabContent" class="card"></div>
+        </section>
+
+        <!-- ====================================================================
+             5. QUESTION BANK VIEW
+             ==================================================================== -->
+        <section id="view-practice" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">CBSE Question Bank & Custom Sets</h2>
+              <p class="section-subtitle">Filter by subject, chapter, marks, difficulty, and source tag (Official PYQ vs Practice).</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-outline" id="filterBookmarkedBtn">★ Bookmarked (<span id="bookmarkCountLabel">0</span>)</button>
+              <button class="btn btn-sm btn-primary" id="generateCustomSetBtn">⚡ Build 5-Q Custom Drill</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="grid-4" style="gap:12px;">
+              <input type="text" id="qbSearchInput" class="input" placeholder="Search keyword, theorem, act, formula..." />
+              <select id="qbSubjectFilter" class="select">
+                <option value="ALL">All Subjects</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Social Science">Social Science</option>
+              </select>
+              <select id="qbDifficultyFilter" class="select">
+                <option value="ALL">All Difficulties</option>
+                <option value="NCERT">NCERT</option>
+                <option value="Board">Board</option>
+                <option value="HOTS">HOTS</option>
+                <option value="Narayana Advanced">Narayana Advanced</option>
+              </select>
+              <select id="qbSourceFilter" class="select">
+                <option value="ALL">All Sources & Marks</option>
+                <option value="PYQ">Official CBSE PYQ</option>
+                <option value="Practice">Practice Question</option>
+                <option value="1M">1 Mark (MCQ)</option>
+                <option value="2M">2 Marks</option>
+                <option value="3M">3 Marks</option>
+                <option value="5M">5 Marks</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="questionBankList" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </section>
+
+        <!-- ====================================================================
+             6. MOCK EXAMINATION CENTRE VIEW
+             ==================================================================== -->
+        <section id="view-mock-test" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">CBSE Mock Examination Centre (80 Marks)</h2>
+              <p class="section-subtitle">Timed exam simulation with question palette, mark-for-review, autosave, and mistake diagnosis.</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="badge badge-amber mono" id="mockTimerDisplay" style="font-size:0.9rem; padding:6px 12px;">⏱️ 180:00</span>
+              <button class="btn btn-emerald" id="submitMockTestBtn">Submit Paper</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="align-items:start;">
+            <div class="card" style="grid-column: span 2;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                <div>
+                  <span class="badge badge-blue" id="mockQSectionBadge">Section A • 1 Mark</span>
+                  <span class="badge badge-violet" id="mockQMarksBadge">1 Mark</span>
+                </div>
+                <span style="font-size:0.8rem; color:var(--text-secondary);" id="mockAutosaveStatus">Autosaved</span>
+              </div>
+
+              <div id="mockQuestionText" style="font-size:1rem; font-weight:600; margin-bottom:14px;"></div>
+              <div id="mockOptionsContainer" style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;"></div>
+
+              <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+                <div style="display:flex; gap:8px;">
+                  <button class="btn btn-sm btn-outline" id="prevMockQBtn">← Previous</button>
+                  <button class="btn btn-sm btn-outline" id="markReviewBtn">🔖 Mark for Review</button>
+                </div>
+                <button class="btn btn-sm btn-primary" id="saveNextMockQBtn">Save & Next →</button>
+              </div>
+
+              <div id="mockResultPanel" style="display:none; margin-top:20px;" class="card-elevated"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:0.95rem; font-weight:700; margin-bottom:10px;">Question Navigation Palette</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:0.72rem; margin-bottom:12px;">
+                <span class="badge badge-emerald">Answered</span>
+                <span class="badge badge-violet">Review</span>
+                <span class="badge badge-blue">Current</span>
+              </div>
+              <div id="mockPaletteGrid" class="palette-grid" style="margin-bottom:14px;"></div>
+              <button class="btn btn-sm btn-outline" style="width:100%;" id="resetMockTestBtn">↻ Reset & Start Fresh Attempt</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             7. AI TUTOR VIEW
+             ==================================================================== -->
+        <section id="view-ai-tutor" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">CENTUM CBSE AI Mentor & Answer Evaluator</h2>
+              <p class="section-subtitle">NCERT-grounded explanations, step-by-step hints, HOTS prompts, and CBSE marking-scheme checks.</p>
+            </div>
+            <span class="badge badge-violet">NCERT Marking Rubric</span>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn btn-sm btn-outline quick-prompt-btn" data-prompt="Explain Euclid/Fundamental Theorem of Arithmetic and give a 3-mark CBSE board question.">Fundamental Theorem of Arithmetic</button>
+              <button class="btn btn-sm btn-outline quick-prompt-btn" data-prompt="Summarize Nationalism in India key points and Non-Cooperation Movement timeline for 5 marks.">Nationalism in India (5M)</button>
+              <button class="btn btn-sm btn-outline quick-prompt-btn" data-prompt="Give me a HOTS question on Quadratic Equations discriminant and check my answer.">Generate Quadratic HOTS</button>
+            </div>
+
+            <div id="aiChatBox" class="chat-box">
+              <div class="msg msg-ai">
+                Namaste! I am your <strong>CENTUM Class 10 CBSE Mentor</strong>. Ask me a Maths or Social Science doubt, request a HOTS question, or paste a 3/5-mark answer for CBSE marking-scheme evaluation.
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px;">
+              <input type="text" id="aiChatInput" class="input" placeholder="Ask a Class 10 CBSE question or paste your answer..." />
+              <button class="btn btn-primary" id="sendAiPromptBtn">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             8 & 9. MISTAKE NOTEBOOK & SMART REVISION VIEW
+             ==================================================================== -->
+        <section id="view-revision" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Mistake Notebook & Smart Spaced Revision</h2>
+              <p class="section-subtitle">Classify errors, log CBSE mistakes, and drill flashcards, dates, formulas & weak topics.</p>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px;">
+            <!-- Mistake Logger & List -->
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:10px;">📓 Log & Classify a Mistake</h3>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <select id="mistakeSubjectSelect" class="select">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Social Science">Social Science</option>
+                </select>
+                <select id="mistakeTypeSelect" class="select">
+                  <option value="Conceptual Error">Conceptual Error</option>
+                  <option value="Calculation Error">Calculation Error</option>
+                  <option value="Question-Reading Error">Question-Reading Error</option>
+                  <option value="Incomplete Answer">Incomplete Answer</option>
+                  <option value="Missing Keywords">Missing Keywords</option>
+                  <option value="Time-Management Error">Time-Management Error</option>
+                </select>
+              </div>
+              <input type="text" id="mistakeTopicInput" class="input" placeholder="Chapter / Topic (e.g., Quadratic Equations, Resources & Development)" style="margin-bottom:10px;" />
+              <textarea id="mistakeNoteInput" class="textarea" placeholder="What went wrong & what is the exact NCERT/CBSE correction?" style="margin-bottom:10px;"></textarea>
+              <button class="btn btn-sm btn-primary" id="addMistakeBtn">+ Save to Mistake Notebook</button>
+
+              <div id="mistakesListContainer" style="margin-top:16px; display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            <!-- Flashcards & Smart Revision -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="font-size:1rem; font-weight:700;">🧠 Spaced Revision Flashcards</h3>
+                <span class="badge badge-emerald" id="flashcardCounter">Card 1 / 4</span>
+              </div>
+
+              <div class="flashcard-box" id="flashcardBox">
+                <div>
+                  <span class="badge badge-blue" id="flashcardTag">Mathematics • Formula</span>
+                  <div style="font-size:1.02rem; font-weight:700; margin-top:12px;" id="flashcardFront"></div>
+                  <div id="flashcardBack" style="display:none; margin-top:12px; padding-top:12px; border-top:1px dashed var(--border-strong); color:var(--accent-emerald); font-weight:600; font-size:0.92rem;"></div>
+                </div>
+                <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+                  <button class="btn btn-sm btn-outline" id="flipFlashcardBtn">👁️ Reveal Answer</button>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn btn-sm btn-outline" id="prevFlashcardBtn">←</button>
+                    <button class="btn btn-sm btn-primary" id="nextFlashcardBtn">→</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             10. ANALYTICS VIEW
+             ==================================================================== -->
+        <section id="view-analytics" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Performance Analytics & Marks Trajectory</h2>
+              <p class="section-subtitle">Visual progress across chapters, question types, and mock test attempts.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:10px;">Subject & Chapter Completion (%)</h3>
+              <canvas id="analyticsSubjectCanvas" style="width:100%; height:240px; background:var(--bg-elevated); border-radius:var(--radius-md); padding:8px;"></canvas>
+            </div>
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:10px;">Accuracy & Mistake Distribution</h3>
+              <canvas id="analyticsAccuracyCanvas" style="width:100%; height:240px; background:var(--bg-elevated); border-radius:var(--radius-md); padding:8px;"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             11. STUDY PLANNER VIEW
+             ==================================================================== -->
+        <section id="view-planner" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">CBSE 2027 Study Planner & Session Tracker</h2>
+              <p class="section-subtitle">Manage daily study tasks, track focused Pomodoro/board sessions, and review weekly output.</p>
+            </div>
+            <span class="badge badge-blue" id="plannerSessionClock">⏱️ Session: 00:00</span>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">Add Study Task</h3>
+              <div style="display:flex; gap:8px; margin-bottom:14px;">
+                <input type="text" id="newTaskInput" class="input" placeholder="e.g., Solve 15 NCERT Exemplar/PYQ on Triangles" />
+                <select id="newTaskSubject" class="select" style="width:150px;">
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Social Science">Social Science</option>
+                </select>
+                <button class="btn btn-primary" id="addTaskBtn">Add</button>
+              </div>
+              <div id="plannerTasksList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:10px;">Focused Study Session & Break Tracker</h3>
+              <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:14px;">
+                Start a study session to log real study hours toward your Class 10 CBSE 500/500 target.
+              </p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+                <button class="btn btn-emerald" id="startSessionBtn">▶ Start Study Session</button>
+                <button class="btn btn-outline" id="pauseSessionBtn">⏸ Pause / Log +0.5h</button>
+              </div>
+              <div class="card-elevated">
+                <div style="font-size:0.8rem; color:var(--text-secondary);">Weekly Study Summary</div>
+                <div style="font-size:1.25rem; font-weight:800; margin-top:4px;" id="weeklyHoursSummary">0.0 Hours Logged</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             12. PROFILE & FIREBASE SYNC VIEW
+             ==================================================================== -->
+        <section id="view-profile" class="view-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Student Profile & Cloud Sync Configuration</h2>
+              <p class="section-subtitle">Manage learner profile, CBSE stream/target, and optional Firebase Auth + Firestore cloud sync.</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">Learner Profile & Google Auth</h3>
+              <div class="card-elevated" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <div class="avatar" id="profileAvatarPreview" style="width:48px; height:48px; font-size:1rem; overflow:hidden;">AR</div>
+                  <div>
+                    <div style="font-size:0.88rem; font-weight:700;" id="authAccountLabel">Guest / Local Mode</div>
+                    <div style="font-size:0.75rem; color:var(--text-secondary);" id="authEmailLabel">Sign in with Google to link your CBSE 2027 account</div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-sm btn-primary" id="googleLoginBtn">G Continue with Google</button>
+                  <button class="btn btn-sm btn-outline" id="firebaseSignOutBtn" style="display:none;">Sign Out</button>
+                </div>
+              </div>
+
+              <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Username (Display Name)</label>
+              <input type="text" id="profileNameInput" class="input" style="margin-bottom:12px;" />
+
+              <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Profile Picture URL (Optional)</label>
+              <input type="url" id="profilePhotoUrlInput" class="input" placeholder="https://example.com/your-avatar.jpg" style="margin-bottom:10px;" />
+
+              <div style="margin-bottom:12px;">
+                <span style="font-size:0.75rem; color:var(--text-secondary); display:block; margin-bottom:6px;">Or choose a quick preset avatar:</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-outline preset-avatar-btn" data-photo="https://placehold.co/96x96/2563eb/ffffff?text=C10">C10 Blue</button>
+                  <button type="button" class="btn btn-sm btn-outline preset-avatar-btn" data-photo="https://placehold.co/96x96/059669/ffffff?text=500">500 Emerald</button>
+                  <button type="button" class="btn btn-sm btn-outline preset-avatar-btn" data-photo="https://placehold.co/96x96/7c3aed/ffffff?text=CBSE">CBSE Violet</button>
+                  <button type="button" class="btn btn-sm btn-outline preset-avatar-btn" data-photo="">Initials Badge</button>
+                </div>
+              </div>
+
+              <label style="font-size:0.8rem; font-weight:600; display:block; margin-bottom:4px;">Target Score (Out of 500)</label>
+              <input type="number" id="profileTargetInput" class="input" min="300" max="500" style="margin-bottom:14px;" />
+              <button class="btn btn-primary" id="saveProfileBtn">Save Profile</button>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:8px;">Firebase Modular SDK & Architecture Notes</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">
+                This single-file bundle runs cleanly in any browser with zero build tools. In the full multi-file project (<code>js/firebase-config.js</code>, <code>js/auth.js</code>, <code>data/mathematics.json</code>, <code>data/social-science.json</code>), user progress syncs with Firestore under <code>artifacts/{appId}/users/{userId}/...</code>.
+              </p>
+              <div class="formula-box" style="font-size:0.75rem;">
+                match /artifacts/{appId}/users/{userId}/{document=**} {<br/>
+                &nbsp;&nbsp;allow read, write: if request.auth != null && request.auth.uid == userId;<br/>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      updateProfile,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let auth = null;
+    let db = null;
+    let currentFirebaseUser = null;
+
+    try {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "centum-cbse-2027";
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        const cfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        const app = initializeApp(cfg);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, (user) => {
+          currentFirebaseUser = user;
+          if (user) {
+            state.profile.name = user.displayName || state.profile.name;
+            state.profile.photoURL = user.photoURL || state.profile.photoURL || "";
+            state.profile.email = user.email || "";
+            saveState();
+          }
+          renderProfile();
+        });
+      }
+      window.__centumAppId = appId;
+    } catch (err) {
+      // Continues in local/session mode if Firebase config is not injected
+    }
+
+    window.centumGoogleSignIn = async function () {
+      if (!auth) {
+        // Graceful local Google account simulation when running without external Firebase config
+        state.profile.name = state.profile.name || "Aarav Sharma";
+        state.profile.email = "aarav.cbse2027@gmail.com";
+        state.profile.photoURL = state.profile.photoURL || "https://placehold.co/96x96/2563eb/ffffff?text=AS";
+        saveState();
+        renderProfile();
+        showToast("Signed in with Google account (Local Session)");
+        return;
+      }
+
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, provider);
+        currentFirebaseUser = result.user;
+        state.profile.name = result.user.displayName || state.profile.name;
+        state.profile.email = result.user.email || "";
+        state.profile.photoURL = result.user.photoURL || state.profile.photoURL || "";
+        saveState();
+        await window.centumSyncProfileToCloud();
+        renderProfile();
+        showToast(`Signed in as ${state.profile.name}`);
+      } catch (err) {
+        showToast("Google sign-in cancelled or unavailable in preview");
+      }
+    };
+
+    window.centumSignOut = async function () {
+      try {
+        if (auth && currentFirebaseUser) {
+          await signOut(auth);
+        }
+      } catch (err) {
+        // Ignore sign-out errors
+      }
+      currentFirebaseUser = null;
+      state.profile.email = "";
+      saveState();
+      renderProfile();
+      showToast("Signed out");
+    };
+
+    window.centumSyncProfileToCloud = async function () {
+      if (!db || !currentFirebaseUser) return;
+      try {
+        const appId = window.__centumAppId || "centum-cbse-2027";
+        const userRef = doc(db, "artifacts", appId, "users", currentFirebaseUser.uid, "profile", "info");
+        await setDoc(
+          userRef,
+          {
+            name: state.profile.name,
+            photoURL: state.profile.photoURL || "",
+            targetScore: state.profile.targetScore,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+        if (currentFirebaseUser && (state.profile.name || state.profile.photoURL)) {
+          await updateProfile(currentFirebaseUser, {
+            displayName: state.profile.name,
+            photoURL: state.profile.photoURL || null
+          });
+        }
+      } catch (err) {
+        // Ignore cloud sync errors in restricted environments
+      }
+    };
+  </script>
+  <script>
+    /* ========================================================================
+       CENTUM CBSE 2026-27 CURRICULUM DATASET (MATHS 041 & SOCIAL SCIENCE 087)
+       ======================================================================== */
+    const CURRICULUM_DATA = {
+      mathematics: [
+        {
+          id: "math-01",
+          code: "Ch 01",
+          unit: "Unit I: Number Systems",
+          title: "Real Numbers",
+          summary: "Fundamental Theorem of Arithmetic, HCF & LCM via prime factorisation, irrationality proofs, and decimal expansions.",
+          notes: [
+            "Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order of the prime factors.",
+            "For any two positive integers a and b: HCF(a, b) × LCM(a, b) = a × b (applies strictly to two positive integers).",
+            "If p is a prime number and p divides a², then p divides a, where a is a positive integer."
+          ],
+          formulas: [
+            "HCF(a, b) × LCM(a, b) = a × b  (for two positive integers a, b)",
+            "Proof by contradiction template for √p (p prime): assume √p = a/b (coprime, b ≠ 0) → pb² = a² → p | a → p | b."
+          ],
+          examples: [
+            {
+              q: "Find HCF and LCM of 96 and 404 by prime factorisation and verify HCF × LCM = Product of numbers.",
+              steps: [
+                "96 = 2⁵ × 3¹  and  404 = 2² × 101¹",
+                "HCF(96, 404) = 2² = 4",
+                "LCM(96, 404) = 2⁵ × 3 × 101 = 32 × 303 = 9696",
+                "Verification: 4 × 9696 = 38784  and  96 × 404 = 38784. Verified."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "The HCF of two numbers is 27 and their LCM is 162. If one of the numbers is 54, the other number is:",
+              options: ["81", "36", "108", "9"],
+              answer: 0,
+              explanation: "Second number = (HCF × LCM) / First number = (27 × 162) / 54 = 27 × 3 = 81."
+            }
+          ]
+        },
+        {
+          id: "math-02",
+          code: "Ch 02",
+          unit: "Unit II: Algebra",
+          title: "Polynomials",
+          summary: "Geometrical meaning of zeroes of a polynomial and relationship between zeroes and coefficients of quadratic polynomials.",
+          notes: [
+            "A quadratic polynomial ax² + bx + c (a ≠ 0) has at most 2 zeroes; its graph is a parabola opening upwards if a > 0 and downwards if a < 0.",
+            "Number of zeroes equals the number of points where y = p(x) intersects the x-axis."
+          ],
+          formulas: [
+            "Sum of zeroes (α + β) = -b / a",
+            "Product of zeroes (αβ) = c / a",
+            "Quadratic polynomial: k[x² - (α + β)x + αβ]"
+          ],
+          examples: [
+            {
+              q: "Find a quadratic polynomial whose sum and product of zeroes are -3 and 2 respectively.",
+              steps: [
+                "Given α + β = -3 and αβ = 2.",
+                "p(x) = k[x² - (-3)x + 2] = k[x² + 3x + 2].",
+                "Taking k = 1, polynomial is x² + 3x + 2."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "If α and β are zeroes of 2x² - 5x + 7, then α + β is:",
+              options: ["5/2", "-5/2", "7/2", "-7/2"],
+              answer: 0,
+              explanation: "Sum of zeroes = -b/a = -(-5)/2 = 5/2."
+            }
+          ]
+        },
+        {
+          id: "math-03",
+          code: "Ch 03",
+          unit: "Unit II: Algebra",
+          title: "Pair of Linear Equations in Two Variables",
+          summary: "Graphical consistency conditions, algebraic solution via substitution and elimination methods.",
+          notes: [
+            "Intersecting lines → unique solution (consistent); Coincident lines → infinitely many solutions (consistent/dependent); Parallel lines → no solution (inconsistent)."
+          ],
+          formulas: [
+            "Unique solution: a₁/a₂ ≠ b₁/b₂",
+            "Infinitely many solutions: a₁/a₂ = b₁/b₂ = c₁/c₂",
+            "No solution: a₁/a₂ = b₁/b₂ ≠ c₁/c₂"
+          ],
+          examples: [
+            {
+              q: "Check whether x + 3y = 6 and 2x - 3y = 12 have a unique solution.",
+              steps: [
+                "a₁/a₂ = 1/2, b₁/b₂ = 3/(-3) = -1.",
+                "Since 1/2 ≠ -1, the lines intersect at a unique point."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Lines represented by 2x + 3y = 5 and 4x + 6y = 15 are:",
+              options: ["Parallel", "Intersecting", "Coincident", "Perpendicular"],
+              answer: 0,
+              explanation: "a₁/a₂ = 1/2, b₁/b₂ = 1/2, c₁/c₂ = 5/15 = 1/3 → parallel lines."
+            }
+          ]
+        },
+        {
+          id: "math-04",
+          code: "Ch 04",
+          unit: "Unit II: Algebra",
+          title: "Quadratic Equations",
+          summary: "Standard form ax² + bx + c = 0, factorisation, quadratic formula, and nature of roots via discriminant D = b² - 4ac.",
+          notes: [
+            "D > 0: two distinct real roots; D = 0: two equal real roots; D < 0: no real roots."
+          ],
+          formulas: [
+            "Discriminant D = b² - 4ac",
+            "Quadratic Formula: x = [-b ± √(b² - 4ac)] / (2a)"
+          ],
+          examples: [
+            {
+              q: "Find the nature of roots of 2x² - 4x + 3 = 0.",
+              steps: [
+                "a = 2, b = -4, c = 3.",
+                "D = (-4)² - 4(2)(3) = 16 - 24 = -8 < 0.",
+                "Since D < 0, no real roots exist."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "For equal roots of kx² + 6x + 1 = 0, k equals:",
+              options: ["9", "6", "3", "4"],
+              answer: 0,
+              explanation: "D = 36 - 4k = 0 → k = 9."
+            }
+          ]
+        },
+        {
+          id: "math-05",
+          code: "Ch 05",
+          unit: "Unit II: Algebra",
+          title: "Arithmetic Progressions",
+          summary: "nth term (aₙ) and sum of first n terms (Sₙ) of an Arithmetic Progression.",
+          notes: [
+            "Common difference d = aₙ - aₙ₋₁ can be positive, negative, or zero."
+          ],
+          formulas: [
+            "aₙ = a + (n - 1)d",
+            "Sₙ = (n/2)[2a + (n - 1)d] = (n/2)(a + l)"
+          ],
+          examples: [
+            {
+              q: "Find the 10th term of AP: 2, 7, 12, ...",
+              steps: [
+                "a = 2, d = 7 - 2 = 5, n = 10.",
+                "a₁₀ = 2 + (10 - 1)(5) = 2 + 45 = 47."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Sum of first n natural numbers is:",
+              options: ["n(n+1)/2", "n(n-1)/2", "n²", "2n"],
+              answer: 0,
+              explanation: "a = 1, d = 1 → Sₙ = (n/2)[2 + n - 1] = n(n+1)/2."
+            }
+          ]
+        },
+        {
+          id: "math-06",
+          code: "Ch 06",
+          unit: "Unit III: Geometry",
+          title: "Triangles",
+          summary: "Similarity of triangles, Basic Proportionality Theorem (Thales Theorem) & converse, and AA, SAS, SSS criteria.",
+          notes: [
+            "All congruent triangles are similar, but similar triangles need not be congruent."
+          ],
+          formulas: [
+            "BPT: If DE || BC in △ABC, then AD/DB = AE/EC",
+            "Corollaries: AD/AB = AE/AC and DB/AB = EC/AC"
+          ],
+          examples: [
+            {
+              q: "In △ABC, DE || BC. If AD/DB = 3/5 and EC = 5.6 cm, find AE.",
+              steps: [
+                "By BPT, AD/DB = AE/EC → 3/5 = AE/5.6.",
+                "AE = (3 × 5.6)/5 = 16.8/5 = 3.36 cm."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which criterion is NOT a similarity criterion for triangles?",
+              options: ["SSA", "AAA", "SAS", "SSS"],
+              answer: 0,
+              explanation: "SSA is not a valid similarity or congruence criterion in general."
+            }
+          ]
+        },
+        {
+          id: "math-07",
+          code: "Ch 07",
+          unit: "Unit IV: Coordinate Geometry",
+          title: "Coordinate Geometry",
+          summary: "Distance formula and section formula (internal division) in two dimensions.",
+          notes: [
+            "Midpoint is a special case of section formula with ratio m₁ : m₂ = 1 : 1."
+          ],
+          formulas: [
+            "Distance d = √[(x₂ - x₁)² + (y₂ - y₁)²]",
+            "Section Formula: P(x, y) = ((m₁x₂ + m₂x₁)/(m₁+m₂), (m₁y₂ + m₂y₁)/(m₁+m₂))"
+          ],
+          examples: [
+            {
+              q: "Find distance between A(2, 3) and B(4, 1).",
+              steps: [
+                "d = √[(4 - 2)² + (1 - 3)²] = √[4 + 4] = √8 = 2√2 units."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Distance of point P(x, y) from the origin is:",
+              options: ["√(x² + y²)", "|x| + |y|", "x + y", "√(x² - y²)"],
+              answer: 0,
+              explanation: "Origin is (0, 0), so distance = √(x² + y²)."
+            }
+          ]
+        },
+        {
+          id: "math-08",
+          code: "Ch 08",
+          unit: "Unit V: Trigonometry",
+          title: "Introduction to Trigonometry",
+          summary: "Trigonometric ratios of an acute angle, standard angles (0°–90°), and fundamental trigonometric identities.",
+          notes: [
+            "sin θ and cos θ are always ≤ 1 for real angles; tan θ = sin θ / cos θ."
+          ],
+          formulas: [
+            "sin²θ + cos²θ = 1",
+            "1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ"
+          ],
+          examples: [
+            {
+              q: "Evaluate 2 tan²45° + cos²30° - sin²60°.",
+              steps: [
+                "tan 45° = 1, cos 30° = √3/2, sin 60° = √3/2.",
+                "2(1)² + (3/4) - (3/4) = 2."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "9 sec²A - 9 tan²A equals:",
+              options: ["9", "1", "0", "8"],
+              answer: 0,
+              explanation: "9(sec²A - tan²A) = 9 × 1 = 9."
+            }
+          ]
+        },
+        {
+          id: "math-09",
+          code: "Ch 09",
+          unit: "Unit V: Trigonometry",
+          title: "Some Applications of Trigonometry",
+          summary: "Heights and distances using angle of elevation and angle of depression.",
+          notes: [
+            "Angle of elevation equals angle of depression when lines of sight are parallel."
+          ],
+          formulas: [
+            "tan θ = Perpendicular / Base (Height / Horizontal Distance)"
+          ],
+          examples: [
+            {
+              q: "A tower casts a shadow of √3 times its height. Find the sun's elevation.",
+              steps: [
+                "tan θ = h / (√3 h) = 1/√3 → θ = 30°."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "If shadow length equals tower height, angle of elevation is:",
+              options: ["45°", "30°", "60°", "90°"],
+              answer: 0,
+              explanation: "tan θ = h/h = 1 → θ = 45°."
+            }
+          ]
+        },
+        {
+          id: "math-10",
+          code: "Ch 10",
+          unit: "Unit III: Geometry",
+          title: "Circles",
+          summary: "Tangent to a circle, radius-tangent perpendicularity, and equal length of tangents from an external point.",
+          notes: [
+            "There is only one tangent at a point on a circle; two tangents can be drawn from an external point."
+          ],
+          formulas: [
+            "Tangent ⊥ Radius at point of contact",
+            "Length of tangents from external point P: PA = PB"
+          ],
+          examples: [
+            {
+              q: "Tangent PQ at a point P of circle radius 5 cm meets line through centre O at Q such that OQ = 12 cm. Find PQ.",
+              steps: [
+                "∠OPQ = 90°. By Pythagoras: PQ² = OQ² - OP² = 144 - 25 = 119 → PQ = √119 cm."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "A line intersecting a circle at two points is called:",
+              options: ["Secant", "Tangent", "Chord", "Radius"],
+              answer: 0,
+              explanation: "A secant intersects a circle in two distinct points."
+            }
+          ]
+        },
+        {
+          id: "math-11",
+          code: "Ch 11",
+          unit: "Unit VI: Mensuration",
+          title: "Areas Related to Circles",
+          summary: "Area of sector and segment of a circle.",
+          notes: [
+            "Area of major sector = Area of circle - Area of minor sector."
+          ],
+          formulas: [
+            "Area of sector (angle θ) = (θ / 360°) × πr²",
+            "Arc length l = (θ / 360°) × 2πr"
+          ],
+          examples: [
+            {
+              q: "Find area of sector of circle radius 6 cm with sector angle 60°.",
+              steps: [
+                "Area = (60/360) × (22/7) × 36 = (1/6) × (792/7) = 132/7 cm²."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Length of arc of sector of angle θ in circle of radius r is:",
+              options: ["(θ/360) × 2πr", "(θ/360) × πr²", "(θ/180) × πr", "πr²θ"],
+              answer: 0,
+              explanation: "Arc length is a fraction θ/360 of circumference 2πr."
+            }
+          ]
+        },
+        {
+          id: "math-12",
+          code: "Ch 12",
+          unit: "Unit VI: Mensuration",
+          title: "Surface Areas and Volumes",
+          summary: "Surface areas and volumes of combinations of solids (cube, cuboid, cylinder, cone, sphere, hemisphere).",
+          notes: [
+            "When two solids are joined, total surface area is the sum of exposed curved/flat surfaces (subtracting overlapped internal bases)."
+          ],
+          formulas: [
+            "Cone CSA = πrl, Volume = (1/3)πr²h, l = √(r² + h²)",
+            "Sphere Surface Area = 4πr², Volume = (4/3)πr³"
+          ],
+          examples: [
+            {
+              q: "Two cubes each of volume 64 cm³ are joined end to end. Find surface area of resulting cuboid.",
+              steps: [
+                "Edge a = ∛64 = 4 cm. Cuboid dimensions: l = 8 cm, b = 4 cm, h = 4 cm.",
+                "TSA = 2(lb + bh + hl) = 2(32 + 16 + 32) = 160 cm²."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Volume of a cylinder of radius r and height h is:",
+              options: ["πr²h", "2πrh", "(1/3)πr²h", "2πr(r+h)"],
+              answer: 0,
+              explanation: "Volume of right circular cylinder = base area × height = πr²h."
+            }
+          ]
+        },
+        {
+          id: "math-13",
+          code: "Ch 13",
+          unit: "Unit VII: Statistics & Probability",
+          title: "Statistics",
+          summary: "Mean (direct & assumed mean), mode, and median of grouped data.",
+          notes: [
+            "Cumulative frequency is used for median; highest class frequency identifies the modal class."
+          ],
+          formulas: [
+            "Direct Mean x̄ = Σfᵢxᵢ / Σfᵢ",
+            "Median = l + [((N/2) - cf) / f] × h",
+            "Mode = l + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h"
+          ],
+          examples: [
+            {
+              q: "In median formula, what does cf represent?",
+              steps: [
+                "cf is the cumulative frequency of the class preceding the median class."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Empirical relation between Mean, Median and Mode is:",
+              options: ["Mode = 3 Median - 2 Mean", "Mode = 2 Median - 3 Mean", "Median = 3 Mode - 2 Mean", "Mode = Mean + Median"],
+              answer: 0,
+              explanation: "Mode = 3(Median) - 2(Mean)."
+            }
+          ]
+        },
+        {
+          id: "math-14",
+          code: "Ch 14",
+          unit: "Unit VII: Statistics & Probability",
+          title: "Probability",
+          summary: "Classical probability of elementary/equally likely events, impossible and sure events.",
+          notes: [
+            "0 ≤ P(E) ≤ 1; sum of probabilities of all elementary events of an experiment is 1."
+          ],
+          formulas: [
+            "P(E) = Number of outcomes favourable to E / Total number of possible outcomes",
+            "P(E) + P(not E) = 1"
+          ],
+          examples: [
+            {
+              q: "One card is drawn from a well-shuffled deck of 52 cards. Find P(getting a red king).",
+              steps: [
+                "Red kings in a deck = 2 (hearts & diamonds). Total cards = 52.",
+                "P(red king) = 2/52 = 1/26."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which of the following CANNOT be the probability of an event?",
+              options: ["-0.5", "0.75", "1", "0"],
+              answer: 0,
+              explanation: "Probability can never be negative."
+            }
+          ]
+        }
+      ],
+
+      socialScience: [
+        {
+          id: "sst-h1",
+          code: "His 01",
+          discipline: "History",
+          title: "The Rise of Nationalism in Europe",
+          summary: "French Revolution, Napoleonic Code, liberalism, romanticism, 1848 revolutions, unification of Germany & Italy, and Balkans.",
+          notes: [
+            "Ernst Renan defined a nation as a daily plebiscite and shared sacrifices/glories.",
+            "Zollverein (1834) abolished tariff barriers and reduced currencies from over thirty to two in German states."
+          ],
+          keyPoints: [
+            "1804: Civil Code (Napoleonic Code) abolished feudal privileges and established equality before law.",
+            "1861: Victor Emmanuel II proclaimed king of united Italy; 1871: Kaiser William I proclaimed German Emperor at Versailles."
+          ],
+          examples: [
+            {
+              q: "Explain the role of culture and romanticism in strengthening nationalist feelings in Europe.",
+              steps: [
+                "Romanticism emphasised emotion, intuition, and mystical feelings over pure rationalism.",
+                "Johann Gottfried Herder claimed true German culture was in 'das volk' (common people) — folk songs, poetry, and folk dances (Volksgeist).",
+                "Language preserved national identity under foreign rule, such as Polish in Russian-dominated Poland."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Who hosted the Congress of Vienna in 1815?",
+              options: ["Duke Metternich", "Otto von Bismarck", "Giuseppe Mazzini", "Cavour"],
+              answer: 0,
+              explanation: "Austrian Chancellor Duke Metternich hosted the Vienna Congress of 1815."
+            }
+          ]
+        },
+        {
+          id: "sst-h2",
+          code: "His 02",
+          discipline: "History",
+          title: "Nationalism in India",
+          summary: "First World War impact, Satyagraha, Khilafat & Non-Cooperation, Civil Disobedience & Dandi March, and collective belonging.",
+          notes: [
+            "Mahatma Gandhi returned to India in January 1915; early satyagrahas were Champaran (1917), Kheda (1917), and Ahmedabad (1918).",
+            "Rowlatt Act (1919) allowed detention without trial; Jallianwala Bagh massacre occurred on 13 April 1919."
+          ],
+          keyPoints: [
+            "1920–22: Non-Cooperation Movement (withdrawn after Chauri Chaura incident in Feb 1922).",
+            "12 March 1930: Salt March from Sabarmati Ashram (240 miles) to Dandi (6 April 1930)."
+          ],
+          examples: [
+            {
+              q: "Why did Mahatma Gandhi decide to withdraw the Non-Cooperation Movement in February 1922?",
+              steps: [
+                "The movement was turning violent in several places, notably the Chauri Chaura incident in Gorakhpur where a peaceful demonstration turned into a violent clash with police.",
+                "Gandhiji felt satyagrahis needed proper training before mass struggles."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "The 'Purna Swaraj' resolution was formalised at the Lahore Congress session in:",
+              options: ["December 1929", "January 1920", "March 1930", "August 1942"],
+              answer: 0,
+              explanation: "Jawaharlal Nehru presided over the Lahore Congress in December 1929 demanding Purna Swaraj."
+            }
+          ]
+        },
+        {
+          id: "sst-h3",
+          code: "His 03",
+          discipline: "History",
+          title: "The Making of a Global World",
+          summary: "Pre-modern global trade links, Silk Routes, food travels, conquest/disease, and 19th-century global economy.",
+          notes: [
+            "Silk Routes linked vast regions of Asia with Europe and northern Africa, carrying pottery, textiles, spices, and cultural ideas."
+          ],
+          keyPoints: [
+            "Potatoes, soya, groundnuts, maize, tomatoes, and chillies reached Europe and Asia after Christopher Columbus.",
+            "Smallpox acted as a decisive biological factor aiding European conquest in the Americas."
+          ],
+          examples: [
+            {
+              q: "How did the Silk Routes exemplify pre-modern cultural and economic exchange?",
+              steps: [
+                "Merchants and travellers traded goods while missionaries and pilgrims carried religious and cultural traditions.",
+                "Buddhism, Christian missionaries, and Muslim preachers all travelled along these interconnected routes."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which of the following crops was introduced to Europe after Columbus's voyages?",
+              options: ["Potato", "Wheat", "Barley", "Oats"],
+              answer: 0,
+              explanation: "Potatoes and several other crops originated in the Americas and entered Europe after 1492."
+            }
+          ]
+        },
+        {
+          id: "sst-h4",
+          code: "His 04",
+          discipline: "History",
+          title: "The Age of Industrialisation",
+          summary: "Proto-industrialisation, hand labour vs steam power, Indian textiles and weavers, early factory growth, and market for goods.",
+          notes: [
+            "Proto-industrialisation was a large-scale industrial production for an international market not based on factories."
+          ],
+          keyPoints: [
+            "Gomasthas were paid servants appointed by the East India Company to supervise weavers, collect supplies, and examine cloth quality.",
+            "Advertisements and labels (like Manchester labels) built familiarity and trust for products."
+          ],
+          examples: [
+            {
+              q: "Why did Victorian Britain prefer hand labour over machines in many industries?",
+              steps: [
+                "There was no shortage of human labour, keeping wages relatively low.",
+                "Seasonal industries (like gas works or breweries) needed flexible labour rather than expensive machinery idle for months.",
+                "Uniform machine goods could not match intricate hand-crafted designs."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Spinning Jenny was devised by:",
+              options: ["James Hargreaves", "Richard Arkwright", "James Watt", "Henry Cort"],
+              answer: 0,
+              explanation: "James Hargreaves invented the Spinning Jenny in 1764."
+            }
+          ]
+        },
+        {
+          id: "sst-h5",
+          code: "His 05",
+          discipline: "History",
+          title: "Print Culture and the Modern World",
+          summary: "Gutenberg press, print revolution in Europe, reading mania, religious debates, and print in India.",
+          notes: [
+            "Johann Gutenberg developed the movable type printing press in Strasbourg/Mainz around the 1430s–1440s; first major book: Gutenberg Bible."
+          ],
+          keyPoints: [
+            "Martin Luther's Ninety-Five Theses (1517) criticised practices of the Roman Catholic Church and spurred the Protestant Reformation.",
+            "James Augustus Hickey edited the Bengal Gazette; Raja Rammohun Roy published Sambad Kaumudi (1821)."
+          ],
+          examples: [
+            {
+              q: "How did print culture create conditions for the French Revolution according to historians?",
+              steps: [
+                "Print popularised Enlightenment ideas of thinkers like Voltaire and Rousseau, questioning tradition, superstition, and despotism.",
+                "It created a new culture of dialogue and debate where existing institutions were re-evaluated."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Who wrote 'Gulamgiri' (1871) highlighting caste injustices?",
+              options: ["Jyotiba Phule", "B.R. Ambedkar", "E.V. Ramaswamy Naicker", "Kashibaba"],
+              answer: 0,
+              explanation: "Jyotiba Phule authored Gulamgiri in 1871."
+            }
+          ]
+        },
+        {
+          id: "sst-g1",
+          code: "Geo 01",
+          discipline: "Geography",
+          title: "Resources and Development",
+          summary: "Classification of resources, sustainable development, Agenda 21, resource planning in India, land use, soils, and erosion.",
+          notes: [
+            "Resource planning involves (1) identification & inventory, (2) planning structure with technology/institutions, and (3) matching with national development plans."
+          ],
+          keyPoints: [
+            "Alluvial soil: Northern plains, fertile, potash-phosphoric acid-lime rich (Khadar = new, Bangar = old).",
+            "Black (Regur) soil: Deccan trap, ideal for cotton, moisture-retentive, rich in calcium carbonate/magnesium/potash."
+          ],
+          examples: [
+            {
+              q: "Suggest measures to control soil erosion in hilly and arid regions.",
+              steps: [
+                "Contour ploughing along contour lines slows water flow down slopes.",
+                "Terrace farming restricts erosion in Western and Central Himalayas.",
+                "Strip cropping and shelter belts of trees stabilise soil against wind erosion."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Laterite soil develops in areas with:",
+              options: ["High temperature and heavy rainfall", "Low rainfall and cool climate", "Glacial deposits", "High salinity"],
+              answer: 0,
+              explanation: "Laterite results from intense leaching under high temperature and heavy rainfall."
+            }
+          ]
+        },
+        {
+          id: "sst-g2",
+          code: "Geo 02",
+          discipline: "Geography",
+          title: "Forest and Wildlife Resources",
+          summary: "Biodiversity, Indian Wildlife (Protection) Act 1972, types of forests (Reserved, Protected, Unclassed), and community conservation.",
+          notes: [
+            "Reserved forests are regarded as most valuable for conservation of forest and wildlife resources."
+          ],
+          keyPoints: [
+            "Project Tiger launched in 1973; Corbett, Sundarbans, Bandhavgarh, Sariska, Manas, and Periyar are key tiger reserves.",
+            "Chipko movement in Himalayas and Beej Bachao Andolan demonstrate community-led conservation."
+          ],
+          examples: [
+            {
+              q: "Differentiate between Reserved, Protected, and Unclassed forests.",
+              steps: [
+                "Reserved forests: More than half of total forest land; strictly protected.",
+                "Protected forests: ~one-third of forest area; protected from further depletion.",
+                "Unclassed forests: Other forests and wastelands belonging to government, private individuals, or communities."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "The Indian Wildlife (Protection) Act was implemented in:",
+              options: ["1972", "1952", "1986", "1992"],
+              answer: 0,
+              explanation: "The Indian Wildlife (Protection) Act came into force in 1972."
+            }
+          ]
+        },
+        {
+          id: "sst-g3",
+          code: "Geo 03",
+          discipline: "Geography",
+          title: "Water Resources",
+          summary: "Water scarcity, multi-purpose river projects, rainwater harvesting, and traditional water conservation systems.",
+          notes: [
+            "Over-exploitation, excessive use, and unequal access to water cause scarcity even where rainfall is moderate or high."
+          ],
+          keyPoints: [
+            "Rooftop rainwater harvesting is compulsory in Tamil Nadu; tankas are used in arid Rajasthan (Bikaner, Phalodi, Barmer).",
+            "Bamboo drip irrigation system is practised in Meghalaya."
+          ],
+          examples: [
+            {
+              q: "Why are multi-purpose river projects sometimes questioned?",
+              steps: [
+                "Regulating and damming rivers affects natural river flow and aquatic habitats.",
+                "Reservoirs submerge agricultural land and forests, displacing local communities."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Sardar Sarovar Dam is built on which river?",
+              options: ["Narmada", "Sutlej", "Mahanadi", "Kaveri"],
+              answer: 0,
+              explanation: "Sardar Sarovar Dam is constructed across the Narmada river in Gujarat."
+            }
+          ]
+        },
+        {
+          id: "sst-g4",
+          code: "Geo 04",
+          discipline: "Geography",
+          title: "Agriculture",
+          summary: "Types of farming, major cropping seasons (Rabi, Kharif, Zaid), staple & commercial crops, and institutional/technological reforms.",
+          notes: [
+            "Rabi crops: sown in winter (Oct–Dec), harvested in summer (Apr–June) — wheat, barley, peas, gram, mustard.",
+            "Kharif crops: onset of monsoon, harvested in Sept–Oct — paddy, maize, jowar, bajra, cotton, jute."
+          ],
+          keyPoints: [
+            "Rice is a kharif crop requiring high temperature (>25°C) and high humidity/rainfall (>100 cm).",
+            "Bhoodan–Gramdan movement initiated by Vinoba Bhave is also known as the Blood-less Revolution."
+          ],
+          examples: [
+            {
+              q: "Distinguish between Rabi and Kharif cropping seasons with two examples each.",
+              steps: [
+                "Rabi: Sown in winter, harvested in spring/summer; e.g., Wheat and Gram.",
+                "Kharif: Sown with monsoon arrival, harvested in autumn; e.g., Rice (Paddy) and Cotton."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which of the following is a beverage crop grown in Assam and West Bengal?",
+              options: ["Tea", "Rubber", "Sugarcane", "Bajra"],
+              answer: 0,
+              explanation: "Tea is a major plantation beverage crop in Assam and West Bengal hills."
+            }
+          ]
+        },
+        {
+          id: "sst-g5",
+          code: "Geo 05",
+          discipline: "Geography",
+          title: "Minerals and Energy Resources",
+          summary: "Occurrence of minerals, ferrous & non-ferrous minerals, conventional & non-conventional energy sources, and conservation.",
+          notes: [
+            "Minerals are found in veins/lodes (igneous/metamorphic), beds/layers (sedimentary), alluvial/placer deposits, and ocean waters."
+          ],
+          keyPoints: [
+            "Magnetite is finest iron ore with up to 70% iron content; haematite has 50–60% iron content.",
+            "Solar, wind, biogas, tidal, and geothermal are non-conventional renewable energy sources."
+          ],
+          examples: [
+            {
+              q: "Why is conservation of mineral resources essential?",
+              steps: [
+                "Mineral formation takes millions of years compared to rapid consumption rates.",
+                "Mineral resources are finite and non-renewable; sustainable use and recycling are vital."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Bauxite is the ore from which which metal is obtained?",
+              options: ["Aluminium", "Copper", "Manganese", "Zinc"],
+              answer: 0,
+              explanation: "Bauxite deposits yield alumina and subsequently aluminium."
+            }
+          ]
+        },
+        {
+          id: "sst-g6",
+          code: "Geo 06",
+          discipline: "Geography",
+          title: "Manufacturing Industries",
+          summary: "Importance of manufacturing, industrial location factors, agro-based & mineral-based industries, and industrial pollution control.",
+          notes: [
+            "Manufacturing sector is considered the backbone of economic development because it modernises agriculture and reduces dependence on agricultural income."
+          ],
+          keyPoints: [
+            "Textile industry contributes significantly to industrial production, employment, and foreign exchange.",
+            "NTPC promotes environmental protection through ISO 14001 certification, ash utilisation, and green belts."
+          ],
+          examples: [
+            {
+              q: "How can industrial pollution of fresh water be reduced?",
+              steps: [
+                "Minimising water use by reusing and recycling in two or more successive stages.",
+                "Harvesting rainwater to meet water requirements and treating hot water/effluents before release."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which of the following is an agro-based industry?",
+              options: ["Cotton Textile", "Iron and Steel", "Cement", "Aluminium Smelting"],
+              answer: 0,
+              explanation: "Cotton textile uses agricultural raw material (cotton)."
+            }
+          ]
+        },
+        {
+          id: "sst-p1",
+          code: "Pol 01",
+          discipline: "Political Science",
+          title: "Power Sharing",
+          summary: "Belgium and Sri Lanka case studies, majoritarianism, accommodation in Belgium, and prudential vs moral reasons for power sharing.",
+          notes: [
+            "Prudential reasons stress better outcomes (reducing conflict/instability); moral reasons emphasise the very act of power sharing as valuable to democracy."
+          ],
+          keyPoints: [
+            "Forms of power sharing: Horizontal (legislature, executive, judiciary), Vertical (Union, State, local bodies), social groups, and political parties/pressure groups."
+          ],
+          examples: [
+            {
+              q: "Differentiate between prudential and moral reasons for power sharing.",
+              steps: [
+                "Prudential: Based on careful calculation of gains and losses; prevents civil strife and political instability.",
+                "Moral: Based on democratic values; citizens have a right to be consulted on how they are governed."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Horizontal distribution of power ensures:",
+              options: ["Checks and balances among organs of government", "Power shared among linguistic states", "Single-party dominance", "Unitary command"],
+              answer: 0,
+              explanation: "Legislature, executive, and judiciary check each other at the same level."
+            }
+          ]
+        },
+        {
+          id: "sst-p2",
+          code: "Pol 02",
+          discipline: "Political Science",
+          title: "Federalism",
+          summary: "Key features of federalism, 'coming together' vs 'holding together' federations, Union/State/Concurrent lists, and decentralisation (1992).",
+          notes: [
+            "India is a 'holding together' federation where a large country decides to divide power between constituent states and the national government."
+          ],
+          keyPoints: [
+            "73rd and 74th Constitutional Amendments (1992) strengthened Panchayati Raj and municipalities with regular elections and women's reservation."
+          ],
+          examples: [
+            {
+              q: "Mention three key features of Indian federalism.",
+              steps: [
+                "Two or more levels of government (Union, State, and local tier).",
+                "Constitutional division of legislative powers via Union, State, and Concurrent Lists.",
+                "Independent judiciary to interpret the Constitution and resolve disputes."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which subject falls under the Concurrent List?",
+              options: ["Education & Forest", "Defence & Foreign Affairs", "Police & Agriculture", "Currency"],
+              answer: 0,
+              explanation: "Education, forest, trade unions, and marriage are in the Concurrent List."
+            }
+          ]
+        },
+        {
+          id: "sst-p3",
+          code: "Pol 03",
+          discipline: "Political Science",
+          title: "Gender, Religion and Caste",
+          summary: "Gender division in public/private life, women's political representation, secularism in India, and caste in politics.",
+          notes: [
+            "Sexual division of labour assigns unpaid domestic work to women while men generally work outside for income."
+          ],
+          keyPoints: [
+            "Indian Constitution provides no state religion, guarantees freedom to profess/propagate/practice any religion, and prohibits discrimination on grounds of religion."
+          ],
+          examples: [
+            {
+              q: "How does the Indian Constitution uphold secularism?",
+              steps: [
+                "No official religion for the Indian state.",
+                "Freedom of conscience and right to profess, practice, and propagate any religion.",
+                "Constitutional intervention allowed to ensure equality (e.g., abolition of untouchability)."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "In India, seats are reserved for women at the local government level in:",
+              options: ["Panchayats and Municipalities", "Lok Sabha only", "Rajya Sabha only", "Supreme Court"],
+              answer: 0,
+              explanation: "One-third of seats in local government bodies (panchayats and municipalities) are reserved for women."
+            }
+          ]
+        },
+        {
+          id: "sst-p4",
+          code: "Pol 04",
+          discipline: "Political Science",
+          title: "Political Parties",
+          summary: "Functions of political parties, party systems, national and state parties, challenges to parties, and reforms.",
+          notes: [
+            "A political party has three components: the leaders, the active members, and the followers."
+          ],
+          keyPoints: [
+            "Functions: contest elections, put forward policies/programmes, make laws, form and run government, act as opposition, shape public opinion."
+          ],
+          examples: [
+            {
+              q: "Outline major challenges faced by political parties in a democracy.",
+              steps: [
+                "Lack of internal democracy and concentration of power in top leaders.",
+                "Dynastic succession limiting opportunities for ordinary workers.",
+                "Growing role of money and muscle power during elections."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which of the following is a core function of an opposition party?",
+              options: ["Criticise government for failures and voice different views", "Appoint Supreme Court judges", "Conduct census", "Print currency"],
+              answer: 0,
+              explanation: "Opposition parties scrutinise government policies and present alternative viewpoints."
+            }
+          ]
+        },
+        {
+          id: "sst-p5",
+          code: "Pol 05",
+          discipline: "Political Science",
+          title: "Outcomes of Democracy",
+          summary: "Accountable, responsive and legitimate government, economic growth & inequality, accommodation of diversity, and dignity of citizens.",
+          notes: [
+            "Democracy is superior in promoting dignity and freedom of the individual and accommodating social diversities."
+          ],
+          keyPoints: [
+            "Democratic government is legitimate because it is people's own government elected through free and fair processes."
+          ],
+          examples: [
+            {
+              q: "Why is a democratic government called a legitimate government?",
+              steps: [
+                "Citizens elect their representatives through regular, free, and fair elections.",
+                "There is widespread support and acceptance of government authority across the country."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Democracy stands much superior to any other form of government in promoting:",
+              options: ["Dignity and freedom of the individual", "Rapid military expansion", "Absolute executive secrecy", "Elimination of all debates"],
+              answer: 0,
+              explanation: "Respect for freedom and dignity is a foundational achievement of democracy."
+            }
+          ]
+        },
+        {
+          id: "sst-e1",
+          code: "Eco 01",
+          discipline: "Economics",
+          title: "Development",
+          summary: "Different developmental goals, income and other criteria, per capita income limitations, public facilities, and sustainability.",
+          notes: [
+            "Different people can have different—and even conflicting—developmental goals (e.g., dam construction benefits industrialists/farmers but may displace local dwellers)."
+          ],
+          keyPoints: [
+            "World Bank compares countries using Per Capita Income (GNI per capita); UNDP's HDI combines per capita income, health (life expectancy), and education (literacy/schooling)."
+          ],
+          examples: [
+            {
+              q: "Why is average income (per capita income) an incomplete measure of development?",
+              steps: [
+                "It hides disparities/inequality in income distribution among individuals.",
+                "Non-material factors like health, education, safety, and clean environment also matter."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "BMI is calculated by dividing weight in kg by:",
+              options: ["Height in metres squared (m²)", "Height in cm", "Age in years", "Income in rupees"],
+              answer: 0,
+              explanation: "Body Mass Index (BMI) = Weight (kg) / [Height (m)]²."
+            }
+          ]
+        },
+        {
+          id: "sst-e2",
+          code: "Eco 02",
+          discipline: "Economics",
+          title: "Sectors of the Indian Economy",
+          summary: "Primary, secondary and tertiary sectors, GDP calculation, historical shift in sectors, underemployment/disguised unemployment, and organised vs unorganised sector.",
+          notes: [
+            "Final goods and services are counted in GDP to avoid double counting of intermediate goods."
+          ],
+          keyPoints: [
+            "Disguised unemployment occurs when more people are engaged in work than needed (marginal productivity is zero), common in agriculture.",
+            "MGNREGA 2005 guarantees 100 days of wage employment per year to rural households."
+          ],
+          examples: [
+            {
+              q: "Differentiate between Organised and Unorganised sectors.",
+              steps: [
+                "Organised sector: Registered with government, follows labour laws, offers job security, paid leave, and retirement benefits.",
+                "Unorganised sector: Largely outside government control, small/scattered units, irregular wages, no job security."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Which sector contributes the largest share to India's GDP in recent years?",
+              options: ["Tertiary (Service) Sector", "Primary Sector", "Mining Sector", "Hunting Sector"],
+              answer: 0,
+              explanation: "The tertiary/service sector accounts for the largest share of India's GDP."
+            }
+          ]
+        },
+        {
+          id: "sst-e3",
+          code: "Eco 03",
+          discipline: "Economics",
+          title: "Money and Credit",
+          summary: "Medium of exchange, modern forms of money, banks & credit creation, terms of credit, formal vs informal credit sources, and SHGs.",
+          notes: [
+            "Money eliminates the 'double coincidence of wants' required in a barter system."
+          ],
+          keyPoints: [
+            "Banks keep a small proportion of deposits as cash reserve (~15% in NCERT example) and lend the rest; RBI supervises formal lenders.",
+            "Self-Help Groups (SHGs) pool savings of members (typically 15–20) to provide low-interest collateral-free loans."
+          ],
+          examples: [
+            {
+              q: "Why do borrowers in rural areas sometimes fall into a debt trap?",
+              steps: [
+                "High interest rates charged by informal moneylenders without proper regulation.",
+                "Crop failure or unexpected expenses making repayment difficult, forcing fresh borrowing."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "In India, currency notes are issued on behalf of the Central Government by:",
+              options: ["Reserve Bank of India (RBI)", "State Bank of India", "NABARD", "Ministry of Commerce"],
+              answer: 0,
+              explanation: "The Reserve Bank of India (RBI) issues currency notes on behalf of the Central Government."
+            }
+          ]
+        },
+        {
+          id: "sst-e4",
+          code: "Eco 04",
+          discipline: "Economics",
+          title: "Globalisation and the Indian Economy",
+          summary: "Production across countries, MNCs, foreign trade & investment integration, factors enabling globalisation, and fair globalisation.",
+          notes: [
+            "Globalisation is rapid integration or interconnection between countries driven by trade, investment, technology, and movement of people."
+          ],
+          keyPoints: [
+            "Rapid improvements in transport and ICT (internet, telecommunications) have accelerated globalisation.",
+            "Fair globalisation creates opportunities for all and ensures benefits are shared more evenly."
+          ],
+          examples: [
+            {
+              q: "How do Multinational Corporations (MNCs) spread production across countries?",
+              steps: [
+                "Setting up factories/offices near markets, skilled/cheap labour, and favourable government policies.",
+                "Buying local companies or partnering with local firms and placing orders with small producers."
+              ]
+            }
+          ],
+          quiz: [
+            {
+              q: "Removing barriers or restrictions set by the government on trade is known as:",
+              options: ["Liberalisation", "Nationalisation", "Protectionism", "Barter"],
+              answer: 0,
+              explanation: "Liberalisation refers to easing government restrictions on foreign trade and investment."
+            }
+          ]
+        }
+      ],
+
+      mapLocations: [
+        { id: "nagpur", name: "Nagpur (Maharashtra)", category: "History • INC Session (Dec 1920)", info: "Adopted the Non-Cooperation Programme resolution in December 1920." },
+        { id: "amritsar", name: "Amritsar (Punjab)", category: "History • Jallianwala Bagh (13 April 1919)", info: "Site of the Jallianwala Bagh tragedy following Rowlatt Act protests." },
+        { id: "champaran", name: "Champaran (Bihar)", category: "History • Indigo Satyagraha (1917)", info: "Mahatma Gandhi's first satyagraha movement in India for indigo peasants." },
+        { id: "kheda", name: "Kheda (Gujarat)", category: "History • Peasant Satyagraha (1917)", info: "Peasant struggle for revenue relaxation due to crop failure and plague." },
+        { id: "dandi", name: "Dandi (Gujarat Coast)", category: "History • Civil Disobedience (1930)", info: "Endpoint of Gandhiji's Salt March where salt law was violated on 6 April 1930." },
+        { id: "bhakra", name: "Bhakra Nangal Dam (Satluj)", category: "Geography • Major Dam", info: "Located on the Satluj river; supports hydel power and irrigation." },
+        { id: "hirakud", name: "Hirakud Dam (Mahanadi)", category: "Geography • Major Dam", info: "Built across the Mahanadi river in Odisha." },
+        { id: "sundarbans", name: "Sundarbans National Park", category: "Geography • National Park / Tiger Reserve", info: "Located in West Bengal; famous mangrove delta and Royal Bengal Tiger habitat." }
+      ],
+
+      questionBank: [
+        {
+          id: "q-101",
+          subject: "Mathematics",
+          chapter: "Real Numbers",
+          marks: "2M",
+          difficulty: "Board",
+          source: "PYQ",
+          q: "Prove that √2 is an irrational number.",
+          ans: "Assume √2 = p/q where p, q are coprime integers and q ≠ 0. Squaring gives 2q² = p², so 2 divides p² and hence 2 divides p. Let p = 2m → 4m² = 2q² → q² = 2m², so 2 divides q. This contradicts that p and q are coprime. Hence √2 is irrational.",
+          points: ["Assume rational coprime ratio p/q", "Show 2 divides both p and q", "State contradiction clearly"]
+        },
+        {
+          id: "q-102",
+          subject: "Mathematics",
+          chapter: "Quadratic Equations",
+          marks: "3M",
+          difficulty: "HOTS",
+          source: "PYQ",
+          q: "Find the value(s) of k for which the quadratic equation kx(x - 2) + 6 = 0 has two equal roots.",
+          ans: "Rewrite as kx² - 2kx + 6 = 0. Here a = k, b = -2k, c = 6. For equal roots, D = b² - 4ac = 0 → (-2k)² - 4(k)(6) = 0 → 4k² - 24k = 0 → 4k(k - 6) = 0. Since k ≠ 0 for a quadratic equation, k = 6.",
+          points: ["Expand into standard ax² + bx + c = 0", "Set discriminant D = 0", "Reject k = 0 as coefficient of x² cannot be zero"]
+        },
+        {
+          id: "q-103",
+          subject: "Mathematics",
+          chapter: "Triangles",
+          marks: "1M",
+          difficulty: "NCERT",
+          source: "Practice",
+          q: "In △ABC, DE || BC. If AD = 1.5 cm, DB = 3 cm, and AE = 1 cm, find EC.",
+          ans: "By Basic Proportionality Theorem, AD/DB = AE/EC → 1.5/3 = 1/EC → 1/2 = 1/EC → EC = 2 cm.",
+          points: ["Apply Thales/BPT ratio", "Solve for EC = 2 cm"]
+        },
+        {
+          id: "q-104",
+          subject: "Mathematics",
+          chapter: "Surface Areas and Volumes",
+          marks: "5M",
+          difficulty: "Narayana Advanced",
+          source: "Practice",
+          q: "A solid toy is in the form of a hemisphere surmounted by a right circular cone of same radius r = 3.5 cm and total height 15.5 cm. Find its total surface area.",
+          ans: "Radius r = 3.5 cm = 7/2 cm. Height of cone h = 15.5 - 3.5 = 12 cm. Slant height l = √(r² + h²) = √((7/2)² + 12²) = √(49/4 + 144) = √(625/4) = 25/2 = 12.5 cm. TSA = CSA of cone + CSA of hemisphere = πrl + 2πr² = πr(l + 2r) = (22/7)(3.5)(12.5 + 7) = 11 × 19.5 = 214.5 cm².",
+          points: ["Subtract radius from total height to get cone height", "Compute slant height l = 12.5 cm", "Sum CSA of cone and hemisphere = 214.5 cm²"]
+        },
+        {
+          id: "q-201",
+          subject: "Social Science",
+          chapter: "Nationalism in India",
+          marks: "5M",
+          difficulty: "Board",
+          source: "PYQ",
+          q: "How did the Salt March become an effective symbol of resistance against colonialism?",
+          ans: "Salt was an essential item consumed by rich and poor alike, making the tax on salt and government monopoly deeply unpopular. Gandhiji linked a universal everyday need with swaraj, mobilising thousands along the march and inspiring nationwide civil disobedience through breaking salt laws, boycotting foreign cloth, and refusing revenue/forest laws.",
+          points: ["Universal appeal of salt across classes", "Symbol of unity and non-violent defiance", "Sparked nationwide Civil Disobedience participation"]
+        },
+        {
+          id: "q-202",
+          subject: "Social Science",
+          chapter: "Federalism",
+          marks: "3M",
+          difficulty: "Board",
+          source: "PYQ",
+          q: "What makes India a federal country? Mention any three constitutional provisions.",
+          ans: "India has multiple tiers of government (Union, State, and local), a three-fold distribution of legislative powers (Union List, State List, Concurrent List), and an independent judiciary empowered to resolve disputes over constitutional powers.",
+          points: ["Multi-level governance", "Union/State/Concurrent lists", "Independent judicial interpretation"]
+        },
+        {
+          id: "q-203",
+          subject: "Social Science",
+          chapter: "Money and Credit",
+          marks: "3M",
+          difficulty: "HOTS",
+          source: "Practice",
+          q: "Why is expanding formal credit in rural areas vital for India's development?",
+          ans: "Informal lenders often charge high interest rates and use unfair terms that trap borrowers in debt. Formal credit from banks and cooperatives offers lower, regulated interest rates, supporting farmers, small businesses, and artisans without eroding their income.",
+          points: ["Reduces high-cost informal debt traps", "Lower and transparent interest rates", "Boosts productive investment and livelihoods"]
+        },
+        {
+          id: "q-204",
+          subject: "Social Science",
+          chapter: "Resources and Development",
+          marks: "2M",
+          difficulty: "NCERT",
+          source: "Practice",
+          q: "State two key characteristics of Black (Regur) soil.",
+          ans: "Black soil is ideal for growing cotton and is rich in soil nutrients such as calcium carbonate, magnesium, potash, and lime, while developing deep cracks during hot weather that aid aeration.",
+          points: ["Ideal for cotton cultivation", "Rich in lime, magnesium, potash / moisture retention"]
+        }
+      ],
+
+      mockQuestions: [
+        { id: 1, section: "Section A • MCQ", marks: 1, q: "If HCF(65, 117) is expressible in the form 65m - 117, then the value of m is:", options: ["2", "1", "3", "4"], ans: 0, exp: "HCF(65, 117) = 13. 65m - 117 = 13 → 65m = 130 → m = 2." },
+        { id: 2, section: "Section A • MCQ", marks: 1, q: "The discriminant of 3x² - 2x + 1/3 = 0 is:", options: ["0", "4", "-4", "12"], ans: 0, exp: "D = (-2)² - 4(3)(1/3) = 4 - 4 = 0." },
+        { id: 3, section: "Section A • MCQ", marks: 1, q: "In which year did the Non-Cooperation-Khilafat Movement begin?", options: ["1921", "1919", "1927", "1931"], ans: 0, exp: "The Non-Cooperation-Khilafat Movement began in January 1921." },
+        { id: 4, section: "Section A • MCQ", marks: 1, q: "Which soil is locally known as 'Khadar'?", options: ["New alluvial soil", "Old alluvial soil", "Arid soil", "Laterite soil"], ans: 0, exp: "Khadar is new alluvial soil, renewed almost every year and more fertile than bangar." },
+        { id: 5, section: "Section B • Short Answer", marks: 2, q: "Find the 20th term from the last term of the AP: 3, 8, 13, ..., 253.", options: ["158", "163", "153", "148"], ans: 0, exp: "20th term from end of AP with common difference d = 5 is l - (n - 1)d = 253 - 19(5) = 253 - 95 = 158." },
+        { id: 6, section: "Section B • Short Answer", marks: 2, q: "If sin A = 3/4, calculate cos A.", options: ["√7 / 4", "3/5", "4/5", "√7 / 3"], ans: 0, exp: "cos A = √(1 - sin²A) = √(1 - 9/16) = √(7/16) = √7 / 4." },
+        { id: 7, section: "Section C • Concept & Application", marks: 3, q: "Which constitutional amendment in 1992 made the third tier of democracy more powerful in India?", options: ["73rd & 74th Amendments", "42nd Amendment", "44th Amendment", "86th Amendment"], ans: 0, exp: "The 73rd and 74th Constitutional Amendments (1992) strengthened Panchayati Raj and municipal bodies." },
+        { id: 8, section: "Section C • Concept & Application", marks: 3, q: "What is the primary role of Reserve Bank of India (RBI) regarding formal credit?", options: ["Supervises functioning of formal sources of loans", "Issues credit cards directly to farmers", "Fixes farm crop prices", "Waives all bank loans"], ans: 0, exp: "RBI monitors cash balances and ensures banks lend not just to profit-making businesses but also small borrowers." },
+        { id: 9, section: "Section D • Case & Long Answer", marks: 5, q: "The distance between A(x, 2) and B(3, -6) is 10 units. Possible value(s) of x are:", options: ["9 or -3", "8 or -2", "6 or 0", "5 or -5"], ans: 0, exp: "(3 - x)² + (-6 - 2)² = 100 → (3 - x)² + 64 = 100 → (3 - x)² = 36 → 3 - x = ±6 → x = -3 or x = 9." },
+        { id: 10, section: "Section D • Case & Long Answer", marks: 5, q: "Which factor was crucial in the unification of Germany under Prussian leadership?", options: ["Leadership of Otto von Bismarck with Prussian army & bureaucracy", "Treaty of Constantinople", "Napoleon's invasion of 1870", "Act of Union 1707"], ans: 0, exp: "Otto von Bismarck architected three wars over seven years (Denmark, Austria, France) culminating in Prussian victory and German unification in 1871." }
+      ],
+
+      flashcards: [
+        { tag: "Mathematics • Quadratic", front: "When does ax² + bx + c = 0 have two equal real roots?", back: "When Discriminant D = b² - 4ac = 0 (roots are x = -b / 2a)." },
+        { tag: "Mathematics • Trigonometry", front: "State the three core Pythagorean trigonometric identities.", back: "sin²θ + cos²θ = 1 | 1 + tan²θ = sec²θ | 1 + cot²θ = cosec²θ" },
+        { tag: "History • Nationalism in India", front: "Date & significance of Dandi March / Salt Satyagraha?", back: "Started 12 March 1930 from Sabarmati Ashram; salt law broken at Dandi on 6 April 1930." },
+        { tag: "Economics • Money & Credit", front: "Why is formal credit preferred over informal credit for rural borrowers?", back: "Lower, regulated interest rates and legal safeguards compared to high-interest informal moneylenders." }
+      ]
+    };
+
+    /* ========================================================================
+       APPLICATION STATE & PERSISTENCE
+       ======================================================================== */
+    const DEFAULT_STATE = {
+      theme: "dark",
+      activeView: "dashboard",
+      currentSubject: "Mathematics",
+      currentChapterId: "math-04",
+      currentChapterTab: "notes",
+      currentTier: "NCERT",
+      sstDiscipline: "All",
+      profile: {
+        name: "Aarav Sharma",
+        targetScore: 495,
+        photoURL: "",
+        email: ""
+      },
+      completedChapters: ["math-01", "sst-g1"],
+      streakDays: 7,
+      studyHoursWeek: 14.5,
+      missionCompletedToday: false,
+      attemptsCorrect: 14,
+      attemptsTotal: 18,
+      latestMock: null,
+      bookmarks: ["q-101", "sst-h2"],
+      onlyBookmarked: false,
+      mistakes: [
+        {
+          id: "m-1",
+          subject: "Mathematics",
+          type: "Calculation Error",
+          topic: "Quadratic Equations",
+          note: "Forgot negative sign while substituting b = -4 into b² - 4ac."
+        },
+        {
+          id: "m-2",
+          subject: "Social Science",
+          type: "Missing Keywords",
+          topic: "Nationalism in India",
+          note: "Mentioned Salt March but missed 'boycott of foreign goods' and 'revenue refusal' in 5-mark answer."
+        }
+      ],
+      tasks: [
+        { id: "t-1", text: "Complete Quadratic Equations discriminant practice", subject: "Mathematics", done: false },
+        { id: "t-2", text: "Revise History & Geography map locations", subject: "Social Science", done: false },
+        { id: "t-3", text: "Attempt 1 timed mock section", subject: "Mathematics", done: true }
+      ],
+      flashcardIndex: 0,
+      flashcardRevealed: false,
+      mockIndex: 0,
+      mockAnswers: {},
+      mockReviewed: {},
+      mockSecondsLeft: 180 * 60
+    };
+
+    let state = loadInitialState();
+    let mockInterval = null;
+    let sessionInterval = null;
+    let sessionSeconds = 0;
+    let mapChallengeTarget = null;
+
+    function loadInitialState() {
+      try {
+        const raw = window.sessionStorage.getItem("centum_os_state_v1");
+        if (raw) {
+          return { ...DEFAULT_STATE, ...JSON.parse(raw) };
+        }
+      } catch (err) {
+        // Fallback cleanly to default state
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        window.sessionStorage.setItem("centum_os_state_v1", JSON.stringify(state));
+      } catch (err) {
+        // Ignore storage quota issues in restricted iframes
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 3200);
+    }
+
+    /* ========================================================================
+       NAVIGATION, THEME & SIDEBAR
+       ======================================================================== */
+    const VIEW_TITLES = {
+      "dashboard": "Dashboard",
+      "mathematics": "Mathematics (041)",
+      "social-science": "Social Science (087)",
+      "chapter": "Chapter Workspace",
+      "practice": "Question Bank",
+      "mock-test": "Mock Examination Centre",
+      "ai-tutor": "CBSE AI Tutor",
+      "revision": "Mistakes & Smart Revision",
+      "analytics": "Performance Analytics",
+      "planner": "Study Planner",
+      "profile": "Profile & Cloud Sync"
+    };
+
+    function switchView(viewName) {
+      if (!VIEW_TITLES[viewName]) return;
+      state.activeView = viewName;
+      saveState();
+
+      document.querySelectorAll(".view-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === `view-${viewName}`);
+      });
+
+      document.querySelectorAll("#sidebarNav .nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      document.getElementById("topbarTitle").textContent = VIEW_TITLES[viewName];
+
+      // Close mobile drawer if open
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.remove("open");
+
+      if (viewName === "dashboard") renderDashboard();
+      if (viewName === "mathematics") {
+        renderMathematicsSyllabus();
+        drawQuadraticGraph();
+        renderTrigLab();
+      }
+      if (viewName === "social-science") {
+        renderSocialScienceSyllabus();
+        renderMapLab();
+      }
+      if (viewName === "chapter") renderChapterWorkspace();
+      if (viewName === "practice") renderQuestionBank();
+      if (viewName === "mock-test") renderMockTest();
+      if (viewName === "revision") {
+        renderMistakes();
+        renderFlashcard();
+      }
+      if (viewName === "analytics") renderAnalytics();
+      if (viewName === "planner") renderPlanner();
+      if (viewName === "profile") renderProfile();
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      saveState();
+      if (state.activeView === "mathematics") drawQuadraticGraph();
+      if (state.activeView === "analytics") renderAnalytics();
+    }
+
+    /* ========================================================================
+       DASHBOARD RENDERER
+       ======================================================================== */
+    function computeProgressMetrics() {
+      const totalMaths = CURRICULUM_DATA.mathematics.length;
+      const totalSst = CURRICULUM_DATA.socialScience.length;
+      const totalAll = totalMaths + totalSst;
+
+      const doneMaths = CURRICULUM_DATA.mathematics.filter((c) => state.completedChapters.includes(c.id)).length;
+      const doneSst = CURRICULUM_DATA.socialScience.filter((c) => state.completedChapters.includes(c.id)).length;
+      const doneAll = doneMaths + doneSst;
+
+      const mathsPct = Math.round((doneMaths / totalMaths) * 100);
+      const sstPct = Math.round((doneSst / totalSst) * 100);
+      const overallPct = Math.round((doneAll / totalAll) * 100);
+      const accuracyPct = state.attemptsTotal > 0 ? Math.round((state.attemptsCorrect / state.attemptsTotal) * 100) : 0;
+
+      return { totalMaths, totalSst, totalAll, doneMaths, doneSst, doneAll, mathsPct, sstPct, overallPct, accuracyPct };
+    }
+
+    function findChapterById(chapId) {
+      return (
+        CURRICULUM_DATA.mathematics.find((c) => c.id === chapId) ||
+        CURRICULUM_DATA.socialScience.find((c) => c.id === chapId) ||
+        CURRICULUM_DATA.mathematics[3]
+      );
+    }
+
+    function renderDashboard() {
+      const m = computeProgressMetrics();
+
+      document.getElementById("kpiSyllabusPct").textContent = `${m.overallPct}%`;
+      document.getElementById("kpiSyllabusBar").style.width = `${m.overallPct}%`;
+      document.getElementById("kpiSyllabusDetail").textContent = `${m.doneAll} of ${m.totalAll} prescribed chapters completed`;
+
+      document.getElementById("kpiStreak").textContent = `${state.streakDays} Days`;
+      document.getElementById("kpiHours").textContent = `${state.studyHoursWeek.toFixed(1)} hrs logged this week`;
+
+      document.getElementById("kpiAccuracy").textContent = `${m.accuracyPct}%`;
+      document.getElementById("kpiAccuracyBar").style.width = `${m.accuracyPct}%`;
+      document.getElementById("kpiAttempts").textContent = `${state.attemptsCorrect} / ${state.attemptsTotal} correct responses`;
+
+      if (state.latestMock) {
+        document.getElementById("kpiMockScore").textContent = `${state.latestMock.score} / ${state.latestMock.total}`;
+        document.getElementById("kpiMockMeta").textContent = `Accuracy: ${state.latestMock.pct}% • Submitted`;
+      } else {
+        document.getElementById("kpiMockScore").textContent = "— / 80";
+        document.getElementById("kpiMockMeta").textContent = "Complete Mock Exam to record score";
+      }
+
+      document.getElementById("dashMathsPct").textContent = `${m.mathsPct}%`;
+      document.getElementById("dashMathsBar").style.width = `${m.mathsPct}%`;
+      document.getElementById("dashSstPct").textContent = `${m.sstPct}%`;
+      document.getElementById("dashSstBar").style.width = `${m.sstPct}%`;
+
+      document.getElementById("navOverallPct").textContent = `${m.overallPct}%`;
+      document.getElementById("navMathsPct").textContent = `${m.mathsPct}%`;
+      document.getElementById("navSstPct").textContent = `${m.sstPct}%`;
+      document.getElementById("navMistakeCount").textContent = `${state.mistakes.length}`;
+
+      const activeChap = findChapterById(state.currentChapterId);
+      document.getElementById("dashCurrentChapter").textContent = `${activeChap.code}: ${activeChap.title}`;
+
+      // Daily mission status
+      const missionBadge = document.getElementById("missionBadge");
+      const missionStatusText = document.getElementById("missionStatusText");
+      if (state.missionCompletedToday) {
+        missionBadge.textContent = "Completed ✓";
+        missionBadge.className = "badge badge-emerald";
+        missionStatusText.textContent = "Mission Done ✓";
+      } else {
+        missionBadge.textContent = "Pending";
+        missionBadge.className = "badge badge-amber";
+        missionStatusText.textContent = "Daily Mission";
+      }
+
+      // Weak chapters derived from incomplete chapters + mistakes
+      const weakEl = document.getElementById("dashWeakChaptersList");
+      const incomplete = [
+        ...CURRICULUM_DATA.mathematics.filter((c) => !state.completedChapters.includes(c.id)).slice(0, 2).map((c) => ({ ...c, subj: "Mathematics" })),
+        ...CURRICULUM_DATA.socialScience.filter((c) => !state.completedChapters.includes(c.id)).slice(0, 2).map((c) => ({ ...c, subj: "Social Science" }))
+      ];
+
+      weakEl.innerHTML = incomplete.length
+        ? incomplete
+            .map(
+              (item) => `
+              <div class="card-elevated" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <div style="font-size:0.88rem; font-weight:700;">${item.title}</div>
+                  <div style="font-size:0.75rem; color:var(--text-secondary);">${item.subj} • ${item.code}</div>
+                </div>
+                <button class="btn btn-sm btn-outline" onclick="openChapter('${item.id}', '${item.subj}')">Study</button>
+              </div>`
+            )
+            .join("")
+        : `<div class="card-elevated" style="font-size:0.84rem; color:var(--accent-emerald);">All listed chapters marked completed!</div>`;
+
+      // Upcoming tasks
+      const tasksEl = document.getElementById("dashTasksList");
+      tasksEl.innerHTML = state.tasks.length
+        ? state.tasks
+            .slice(0, 4)
+            .map(
+              (t) => `
+              <div class="card-elevated" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <span style="font-size:0.84rem; ${t.done ? "text-decoration:line-through; color:var(--text-muted);" : "font-weight:600;"}">${t.text}</span>
+                <span class="badge ${t.subject === "Mathematics" ? "badge-blue" : "badge-emerald"}">${t.subject}</span>
+              </div>`
+            )
+            .join("")
+        : `<div class="card-elevated" style="font-size:0.84rem; color:var(--text-secondary);">No tasks queued. Add one in Study Planner.</div>`;
+    }
+
+    /* ========================================================================
+       MATHEMATICS SYLLABUS & INTERACTIVE LABS
+       ======================================================================== */
+    function renderMathematicsSyllabus() {
+      const grid = document.getElementById("mathsChaptersGrid");
+      grid.innerHTML = CURRICULUM_DATA.mathematics
+        .map((ch) => {
+          const isDone = state.completedChapters.includes(ch.id);
+          return `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="badge badge-blue">${ch.code}</span>
+                <span class="badge ${isDone ? "badge-emerald" : "badge-violet"}">${isDone ? "Completed ✓" : "Prescribed"}</span>
+              </div>
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:4px;">${ch.title}</h3>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin-bottom:8px;">${ch.unit}</p>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px;">${ch.summary}</p>
+              <button class="btn btn-sm btn-primary" style="width:100%;" onclick="openChapter('${ch.id}', 'Mathematics')">
+                Open Chapter & Practice →
+              </button>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function drawQuadraticGraph() {
+      const canvas = document.getElementById("mathsGraphCanvas");
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(260, rect.width || 420);
+      const height = 190;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+
+      const a = parseFloat(document.getElementById("sliderA").value);
+      const b = parseFloat(document.getElementById("sliderB").value);
+      const c = parseFloat(document.getElementById("sliderC").value);
+
+      document.getElementById("valA").textContent = a;
+      document.getElementById("valB").textContent = b;
+      document.getElementById("valC").textContent = c;
+
+      const isLight = state.theme === "light";
+      ctx.fillStyle = isLight ? "#f8fafc" : "#131c34";
+      ctx.fillRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const scale = 16;
+
+      // Axes
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.22)" : "rgba(148,163,184,0.25)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, cy);
+      ctx.lineTo(width, cy);
+      ctx.moveTo(cx, 0);
+      ctx.lineTo(cx, height);
+      ctx.stroke();
+
+      // Parabola y = ax^2 + bx + c
+      ctx.strokeStyle = "#3b82f6";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      let started = false;
+      for (let px = 0; px <= width; px += 2) {
+        const x = (px - cx) / scale;
+        const y = a * x * x + b * x + c;
+        const py = cy - y * scale;
+        if (!started) {
+          ctx.moveTo(px, py);
+          started = true;
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+
+      const disc = b * b - 4 * a * c;
+      const nature =
+        a === 0
+          ? "Linear function (a = 0)"
+          : disc > 0
+          ? `D = ${disc.toFixed(1)} > 0 → Two distinct real zeroes`
+          : disc === 0
+          ? `D = 0 → Two equal real zeroes`
+          : `D = ${disc.toFixed(1)} < 0 → No real zeroes`;
+      document.getElementById("graphDiscriminantInfo").textContent = `y = ${a}x² ${b >= 0 ? "+" : ""}${b}x ${c >= 0 ? "+" : ""}${c}  |  ${nature}`;
+    }
+
+    function renderTrigLab() {
+      const deg = parseInt(document.getElementById("trigAngleSlider").value, 10);
+      document.getElementById("trigAngleVal").textContent = deg;
+      const rad = (deg * Math.PI) / 180;
+      const s = Math.sin(rad).toFixed(3);
+      const cs = Math.cos(rad).toFixed(3);
+      const tn = deg === 90 ? "Undefined" : Math.tan(rad).toFixed(3);
+
+      document.getElementById("trigReadout").innerHTML =
+        `θ = ${deg}°  →  sin(${deg}°) ≈ ${s},  cos(${deg}°) ≈ ${cs},  tan(${deg}°) ≈ ${tn}`;
+    }
+
+    /* ========================================================================
+       SOCIAL SCIENCE SYLLABUS & INTERACTIVE MAP LAB
+       ======================================================================== */
+    function renderSocialScienceSyllabus() {
+      const grid = document.getElementById("sstChaptersGrid");
+      const filtered =
+        state.sstDiscipline === "All"
+          ? CURRICULUM_DATA.socialScience
+          : CURRICULUM_DATA.socialScience.filter((c) => c.discipline === state.sstDiscipline);
+
+      grid.innerHTML = filtered
+        .map((ch) => {
+          const isDone = state.completedChapters.includes(ch.id);
+          return `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="badge badge-emerald">${ch.discipline}</span>
+                <span class="badge ${isDone ? "badge-emerald" : "badge-amber"}">${isDone ? "Completed ✓" : ch.code}</span>
+              </div>
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">${ch.title}</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px;">${ch.summary}</p>
+              <button class="btn btn-sm btn-emerald" style="width:100%;" onclick="openChapter('${ch.id}', 'Social Science')">
+                Study Notes, Dates & Q&A →
+              </button>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function renderMapLab() {
+      const grid = document.getElementById("mapPinsGrid");
+      grid.innerHTML = CURRICULUM_DATA.mapLocations
+        .map(
+          (loc) => `
+          <button class="map-pin-btn" data-map-id="${loc.id}">
+            <div style="font-size:0.85rem; font-weight:700;">📍 ${loc.name}</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary); margin-top:2px;">${loc.category}</div>
+          </button>`
+        )
+        .join("");
+
+      grid.querySelectorAll(".map-pin-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.mapId;
+          const loc = CURRICULUM_DATA.mapLocations.find((x) => x.id === id);
+          if (!loc) return;
+
+          grid.querySelectorAll(".map-pin-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+
+          const fb = document.getElementById("mapFeedbackBox");
+          if (mapChallengeTarget) {
+            if (mapChallengeTarget.id === loc.id) {
+              state.attemptsCorrect += 1;
+              state.attemptsTotal += 1;
+              saveState();
+              fb.innerHTML = `<span style="color:var(--accent-emerald); font-weight:700;">✓ Correct!</span> <strong>${loc.name}</strong> (${loc.category}): ${loc.info}`;
+              mapChallengeTarget = null;
+              document.getElementById("mapPromptText").textContent = "Challenge cleared! Click another pin or start a new recall round.";
+            } else {
+              state.attemptsTotal += 1;
+              saveState();
+              fb.innerHTML = `<span style="color:var(--accent-rose); font-weight:700;">Not quite!</span> You selected <strong>${loc.name}</strong>. Target clue: <em>${mapChallengeTarget.info}</em>`;
+            }
+          } else {
+            fb.innerHTML = `<strong>${loc.name}</strong> <span class="badge badge-blue">${loc.category}</span><div style="margin-top:6px;">${loc.info}</div>`;
+          }
+        });
+      });
+    }
+
+    /* ========================================================================
+       CHAPTER WORKSPACE
+       ======================================================================== */
+    function openChapter(chapId, subject) {
+      state.currentChapterId = chapId;
+      state.currentSubject = subject;
+      state.currentChapterTab = "notes";
+      saveState();
+      switchView("chapter");
+    }
+
+    function renderChapterWorkspace() {
+      const ch = findChapterById(state.currentChapterId);
+      const isMaths = CURRICULUM_DATA.mathematics.some((x) => x.id === ch.id);
+      const subjectLabel = isMaths ? "Mathematics (041)" : `Social Science • ${ch.discipline}`;
+
+      document.getElementById("chapSubjectBadge").textContent = subjectLabel;
+      document.getElementById("chapUnitBadge").textContent = ch.unit || ch.code;
+      document.getElementById("chapTitleHeading").textContent = `${ch.code}: ${ch.title}`;
+      document.getElementById("chapSummaryText").textContent = ch.summary;
+      document.getElementById("chapterTierSelect").value = state.currentTier;
+
+      const isDone = state.completedChapters.includes(ch.id);
+      const compBtn = document.getElementById("toggleChapterCompleteBtn");
+      compBtn.textContent = isDone ? "✓ Completed (Click to Undo)" : "✓ Mark Completed";
+      compBtn.className = isDone ? "btn btn-outline" : "btn btn-emerald";
+
+      document.querySelectorAll("#chapterTabs .tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.ctab === state.currentChapterTab);
+      });
+
+      const container = document.getElementById("chapterTabContent");
+      const tierBadge = `<span class="badge badge-violet" style="margin-bottom:10px;">Active Difficulty Lens: ${state.currentTier}</span>`;
+
+      if (state.currentChapterTab === "notes") {
+        const extra = ch.keyPoints
+          ? `<h4 style="font-size:0.95rem; font-weight:700; margin:14px 0 8px;">Key Dates, Events & Exam Points</h4>` +
+            ch.keyPoints.map((kp) => `<div class="step-item">• ${kp}</div>`).join("")
+          : "";
+        container.innerHTML =
+          tierBadge +
+          `<h4 style="font-size:0.95rem; font-weight:700; margin-bottom:8px;">NCERT Core Concepts</h4>` +
+          ch.notes.map((n) => `<div class="step-item">📘 ${n}</div>`).join("") +
+          extra;
+      } else if (state.currentChapterTab === "formulas") {
+        const list = ch.formulas || ch.keyPoints || [];
+        container.innerHTML =
+          tierBadge +
+          `<h4 style="font-size:0.95rem; font-weight:700; margin-bottom:8px;">${isMaths ? "Essential Formula Sheet" : "Key Milestones & Takeaways"}</h4>` +
+          list.map((f) => `<div class="formula-box">${f}</div>`).join("");
+      } else if (state.currentChapterTab === "examples") {
+        container.innerHTML =
+          tierBadge +
+          ch.examples
+            .map(
+              (ex) => `
+              <div class="card-elevated" style="margin-bottom:12px;">
+                <div style="font-weight:700; margin-bottom:8px;">Q. ${ex.q}</div>
+                ${ex.steps.map((s, idx) => `<div class="step-item"><strong>Step ${idx + 1}:</strong> ${s}</div>`).join("")}
+              </div>`
+            )
+            .join("");
+      } else if (state.currentChapterTab === "quiz") {
+        const qItem = (ch.quiz && ch.quiz[0]) || {
+          q: `Which key concept is central to ${ch.title}?`,
+          options: ["NCERT core principles & CBSE exam criteria", "Unprescribed syllabus topic", "Deleted portion", "None of these"],
+          answer: 0,
+          explanation: `Focus on NCERT rules and CBSE marking scheme for ${ch.title}.`
+        };
+
+        container.innerHTML =
+          tierBadge +
+          `<div style="font-weight:700; font-size:0.98rem; margin-bottom:12px;">${qItem.q}</div>` +
+          `<div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">` +
+          qItem.options
+            .map(
+              (opt, i) => `
+              <button class="btn btn-outline chap-quiz-opt" data-idx="${i}" style="justify-content:flex-start; text-align:left;">
+                ${String.fromCharCode(65 + i)}. ${opt}
+              </button>`
+            )
+            .join("") +
+          `</div>` +
+          `<div id="chapQuizResult" style="font-size:0.86rem; font-weight:600;"></div>`;
+
+        container.querySelectorAll(".chap-quiz-opt").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = parseInt(btn.dataset.idx, 10);
+            state.attemptsTotal += 1;
+            const resEl = document.getElementById("chapQuizResult");
+            if (chosen === qItem.answer) {
+              state.attemptsCorrect += 1;
+              resEl.innerHTML = `<span style="color:var(--accent-emerald);">✓ Correct!</span> ${qItem.explanation}`;
+            } else {
+              resEl.innerHTML = `<span style="color:var(--accent-rose);">✗ Incorrect.</span> ${qItem.explanation}`;
+            }
+            saveState();
+          });
+        });
+      }
+    }
+
+    /* ========================================================================
+       QUESTION BANK
+       ======================================================================== */
+    function renderQuestionBank() {
+      const search = (document.getElementById("qbSearchInput").value || "").toLowerCase().trim();
+      const subj = document.getElementById("qbSubjectFilter").value;
+      const diff = document.getElementById("qbDifficultyFilter").value;
+      const src = document.getElementById("qbSourceFilter").value;
+
+      document.getElementById("bookmarkCountLabel").textContent = state.bookmarks.length;
+
+      const list = CURRICULUM_DATA.questionBank.filter((item) => {
+        if (state.onlyBookmarked && !state.bookmarks.includes(item.id)) return false;
+        if (subj !== "ALL" && item.subject !== subj) return false;
+        if (diff !== "ALL" && item.difficulty !== diff) return false;
+        if (src === "PYQ" && item.source !== "PYQ") return false;
+        if (src === "Practice" && item.source !== "Practice") return false;
+        if (["1M", "2M", "3M", "5M"].includes(src) && item.marks !== src) return false;
+        if (search && !`${item.q} ${item.chapter} ${item.ans}`.toLowerCase().includes(search)) return false;
+        return true;
+      });
+
+      const container = document.getElementById("questionBankList");
+      if (!list.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--text-secondary);">No questions match your current filters.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((item) => {
+          const isSaved = state.bookmarks.includes(item.id);
+          return `
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <span class="badge badge-blue">${item.subject}</span>
+                  <span class="badge badge-violet">${item.chapter}</span>
+                  <span class="badge badge-amber">${item.marks} • ${item.difficulty}</span>
+                  <span class="badge ${item.source === "PYQ" ? "badge-emerald" : "badge-rose"}">
+                    ${item.source === "PYQ" ? "Official CBSE PYQ" : "Practice Question"}
+                  </span>
+                </div>
+                <button class="btn btn-sm btn-outline bookmark-q-btn" data-qid="${item.id}">
+                  ${isSaved ? "★ Bookmarked" : "☆ Bookmark"}
+                </button>
+              </div>
+              <div style="font-weight:700; font-size:0.96rem; margin-bottom:10px;">${item.q}</div>
+              <details>
+                <summary style="cursor:pointer; font-size:0.84rem; font-weight:600; color:var(--accent-emerald);">View Marking Scheme & Solution</summary>
+                <div class="card-elevated" style="margin-top:10px; font-size:0.85rem;">
+                  <p style="margin-bottom:8px;">${item.ans}</p>
+                  <div style="font-size:0.78rem; color:var(--text-secondary);">
+                    <strong>Marking Scheme Points:</strong> ${item.points.join(" • ")}
+                  </div>
+                </div>
+              </details>
+            </div>`;
+        })
+        .join("");
+
+      container.querySelectorAll(".bookmark-q-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = btn.dataset.qid;
+          if (state.bookmarks.includes(qid)) {
+            state.bookmarks = state.bookmarks.filter((x) => x !== qid);
+            showToast("Removed from bookmarks");
+          } else {
+            state.bookmarks.push(qid);
+            showToast("Bookmarked question");
+          }
+          saveState();
+          renderQuestionBank();
+        });
+      });
+    }
+
+    /* ========================================================================
+       MOCK EXAMINATION CENTRE
+       ======================================================================== */
+    function formatTimer(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function startMockClock() {
+      if (mockInterval) clearInterval(mockInterval);
+      mockInterval = setInterval(() => {
+        if (state.mockSecondsLeft > 0) {
+          state.mockSecondsLeft -= 1;
+          const el = document.getElementById("mockTimerDisplay");
+          if (el) el.textContent = `⏱️ ${formatTimer(state.mockSecondsLeft)}`;
+        }
+      }, 1000);
+    }
+
+    function renderMockTest() {
+      startMockClock();
+      document.getElementById("mockTimerDisplay").textContent = `⏱️ ${formatTimer(state.mockSecondsLeft)}`;
+
+      const qList = CURRICULUM_DATA.mockQuestions;
+      const curr = qList[state.mockIndex] || qList[0];
+
+      document.getElementById("mockQSectionBadge").textContent = curr.section;
+      document.getElementById("mockQMarksBadge").textContent = `${curr.marks} Mark${curr.marks > 1 ? "s" : ""}`;
+      document.getElementById("mockQuestionText").textContent = `Q${curr.id}. ${curr.q}`;
+
+      const selectedOpt = state.mockAnswers[curr.id];
+      const optsEl = document.getElementById("mockOptionsContainer");
+      optsEl.innerHTML = curr.options
+        .map((opt, idx) => {
+          const checked = selectedOpt === idx;
+          return `
+            <button class="btn btn-outline mock-opt-btn" data-opt="${idx}" style="justify-content:flex-start; ${checked ? "border-color:var(--accent-blue); background:var(--accent-blue-soft);" : ""}">
+              <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+            </button>`;
+        })
+        .join("");
+
+      optsEl.querySelectorAll(".mock-opt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mockAnswers[curr.id] = parseInt(btn.dataset.opt, 10);
+          document.getElementById("mockAutosaveStatus").textContent = "Autosaved just now";
+          saveState();
+          renderMockTest();
+        });
+      });
+
+      // Palette
+      const pal = document.getElementById("mockPaletteGrid");
+      pal.innerHTML = qList
+        .map((item, i) => {
+          const classes = ["q-pill"];
+          if (i === state.mockIndex) classes.push("current");
+          if (state.mockReviewed[item.id]) classes.push("review");
+          else if (state.mockAnswers[item.id] !== undefined) classes.push("answered");
+          return `<button class="${classes.join(" ")}" data-jump="${i}">${item.id}</button>`;
+        })
+        .join("");
+
+      pal.querySelectorAll(".q-pill").forEach((p) => {
+        p.addEventListener("click", () => {
+          state.mockIndex = parseInt(p.dataset.jump, 10);
+          saveState();
+          renderMockTest();
+        });
+      });
+    }
+
+    function submitMockTest() {
+      const qList = CURRICULUM_DATA.mockQuestions;
+      let earned = 0;
+      let totalMarks = 0;
+      let correctCount = 0;
+      const reviewRows = [];
+
+      qList.forEach((item) => {
+        totalMarks += item.marks;
+        const userAns = state.mockAnswers[item.id];
+        const isRight = userAns === item.ans;
+        if (isRight) {
+          earned += item.marks;
+          correctCount += 1;
+        } else {
+          reviewRows.push(`
+            <div class="step-item">
+              <strong>Q${item.id}:</strong> ${item.q}<br/>
+              <span style="color:var(--accent-emerald);">Correct: ${String.fromCharCode(65 + item.ans)}. ${item.options[item.ans]}</span> — ${item.exp}
+            </div>`);
+        }
+      });
+
+      // Scale 25-mark sample paper set proportionally or display exact set score + 80-mark projection
+      const pct = Math.round((earned / totalMarks) * 100);
+      const projected80 = Math.round((earned / totalMarks) * 80);
+
+      state.latestMock = { score: projected80, total: 80, pct };
+      state.attemptsCorrect += correctCount;
+      state.attemptsTotal += qList.length;
+      saveState();
+
+      const resPanel = document.getElementById("mockResultPanel");
+      resPanel.style.display = "block";
+      resPanel.innerHTML = `
+        <h3 style="font-size:1.05rem; font-weight:800; color:var(--accent-emerald);">Mock Evaluation Complete</h3>
+        <p style="font-size:0.9rem; margin:6px 0 12px;">
+          Raw Score: <strong>${earned} / ${totalMarks}</strong> (${pct}%) • Projected 80-Mark Board Equivalent: <strong>${projected80} / 80</strong>
+        </p>
+        ${reviewRows.length ? `<h4 style="font-size:0.88rem; font-weight:700; margin-bottom:8px;">Mistake & Concept Review</h4>${reviewRows.join("")}` : `<p style="color:var(--accent-emerald);">Perfect score on all questions!</p>`}
+      `;
+      showToast(`Mock submitted: ${projected80}/80 projected score`);
+    }
+
+    /* ========================================================================
+       AI TUTOR (NCERT-GUIDED MENTOR)
+       ======================================================================== */
+    function generateMentorReply(prompt) {
+      const p = prompt.toLowerCase();
+      if (p.includes("quadratic") || p.includes("hots")) {
+        return "Quadratic HOTS Check:\nSuppose α and β are zeroes of x² - 5x + k = 0 such that α - β = 1.\n1) Sum of zeroes: α + β = 5.\n2) Solving with α - β = 1 gives α = 3, β = 2.\n3) Product αβ = k → k = 3 × 2 = 6.\nTry finding k if α² + β² = 13!";
+      }
+      if (p.includes("nationalism") || p.includes("non-cooperation") || p.includes("salt")) {
+        return "CBSE 5-Mark Structure (Nationalism in India):\n• Context: Post-WWI economic hardship, Rowlatt Act (1919), and Jallianwala Bagh (13 April 1919).\n• Non-Cooperation (1920–22): Boycott of titles, schools, courts, foreign cloth; charkha & khadi; withdrawn after Chauri Chaura.\n• Civil Disobedience (1930): Salt March to Dandi; breaking salt law & refusing revenue.";
+      }
+      if (p.includes("arithmetic") || p.includes("hcf") || p.includes("lcm")) {
+        return "Fundamental Theorem of Arithmetic:\nEvery composite number can be expressed uniquely as a product of primes (ignoring order).\n3-Mark Board Example: Find HCF and LCM of 72 and 120.\n72 = 2³ × 3², 120 = 2³ × 3 × 5 → HCF = 2³ × 3 = 24, LCM = 2³ × 3² × 5 = 360.";
+      }
+      return `NCERT Mentor Guidance for "${prompt}":\n1. Anchor your answer in exact NCERT definitions, theorems, or historical/geographical facts.\n2. Break multi-mark responses into clear numbered steps or bullet points aligned with CBSE marking schemes.\n3. Check units, signs, and key terms before moving to the next question.`;
+    }
+
+    function sendAiMessage(text) {
+      const trimmed = (text || "").trim();
+      if (!trimmed) return;
+      const box = document.getElementById("aiChatBox");
+
+      const userDiv = document.createElement("div");
+      userDiv.className = "msg msg-user";
+      userDiv.textContent = trimmed;
+      box.appendChild(userDiv);
+
+      const aiDiv = document.createElement("div");
+      aiDiv.className = "msg msg-ai";
+      aiDiv.textContent = generateMentorReply(trimmed);
+      box.appendChild(aiDiv);
+
+      box.scrollTop = box.scrollHeight;
+      document.getElementById("aiChatInput").value = "";
+    }
+
+    /* ========================================================================
+       MISTAKE NOTEBOOK & SMART FLASHCARDS
+       ======================================================================== */
+    function renderMistakes() {
+      const container = document.getElementById("mistakesListContainer");
+      document.getElementById("navMistakeCount").textContent = `${state.mistakes.length}`;
+
+      if (!state.mistakes.length) {
+        container.innerHTML = `<div class="card-elevated" style="font-size:0.84rem; color:var(--text-secondary);">No mistakes logged yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.mistakes
+        .map(
+          (m) => `
+          <div class="card-elevated">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <span class="badge badge-blue">${m.subject}</span>
+                <span class="badge badge-rose">${m.type}</span>
+              </div>
+              <button class="btn btn-sm btn-outline del-mistake-btn" data-mid="${m.id}">Resolve ✓</button>
+            </div>
+            <div style="font-weight:700; font-size:0.88rem;">${m.topic}</div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">${m.note}</p>
+          </div>`
+        )
+        .join("");
+
+      container.querySelectorAll(".del-mistake-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mistakes = state.mistakes.filter((x) => x.id !== btn.dataset.mid);
+          saveState();
+          renderMistakes();
+          showToast("Mistake marked resolved");
+        });
+      });
+    }
+
+    function renderFlashcard() {
+      const cards = CURRICULUM_DATA.flashcards;
+      const idx = ((state.flashcardIndex % cards.length) + cards.length) % cards.length;
+      state.flashcardIndex = idx;
+      const card = cards[idx];
+
+      document.getElementById("flashcardCounter").textContent = `Card ${idx + 1} / ${cards.length}`;
+      document.getElementById("flashcardTag").textContent = card.tag;
+      document.getElementById("flashcardFront").textContent = card.front;
+
+      const backEl = document.getElementById("flashcardBack");
+      backEl.textContent = card.back;
+      backEl.style.display = state.flashcardRevealed ? "block" : "none";
+      document.getElementById("flipFlashcardBtn").textContent = state.flashcardRevealed ? "🙈 Hide Answer" : "👁️ Reveal Answer";
+    }
+
+    /* ========================================================================
+       ANALYTICS (VANILLA CANVAS CHARTS)
+       ======================================================================== */
+    function renderAnalytics() {
+      const m = computeProgressMetrics();
+
+      // Bar Chart 1: Subject Completion & Accuracy
+      const c1 = document.getElementById("analyticsSubjectCanvas");
+      if (c1) {
+        const w = c1.parentElement.clientWidth - 36;
+        const h = 220;
+        c1.width = Math.max(260, w);
+        c1.height = h;
+        const ctx = c1.getContext("2d");
+        ctx.clearRect(0, 0, c1.width, c1.height);
+
+        const bars = [
+          { label: "Maths %", val: m.mathsPct, color: "#3b82f6" },
+          { label: "SST %", val: m.sstPct, color: "#10b981" },
+          { label: "Overall %", val: m.overallPct, color: "#8b5cf6" },
+          { label: "Accuracy %", val: m.accuracyPct, color: "#f59e0b" }
+        ];
+
+        const barW = Math.min(64, (c1.width - 80) / bars.length - 16);
+        bars.forEach((b, i) => {
+          const x = 36 + i * (barW + 24);
+          const barH = Math.round((b.val / 100) * (h - 65));
+          const y = h - 35 - barH;
+
+          ctx.fillStyle = b.color;
+          ctx.fillRect(x, y, barW, barH);
+
+          ctx.fillStyle = state.theme === "light" ? "#0f172a" : "#f1f5f9";
+          ctx.font = "bold 12px Inter, sans-serif";
+          ctx.fillText(`${b.val}%`, x + 4, y - 6);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "11px Inter, sans-serif";
+          ctx.fillText(b.label, x, h - 14);
+        });
+      }
+
+      // Bar Chart 2: Mistake Categories
+      const c2 = document.getElementById("analyticsAccuracyCanvas");
+      if (c2) {
+        const w = c2.parentElement.clientWidth - 36;
+        const h = 220;
+        c2.width = Math.max(260, w);
+        c2.height = h;
+        const ctx = c2.getContext("2d");
+        ctx.clearRect(0, 0, c2.width, c2.height);
+
+        const counts = {};
+        state.mistakes.forEach((item) => {
+          counts[item.type] = (counts[item.type] || 0) + 1;
+        });
+        const entries = Object.entries(counts);
+        if (!entries.length) {
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "13px Inter, sans-serif";
+          ctx.fillText("No logged mistakes to plot.", 24, 60);
+          return;
+        }
+
+        const maxVal = Math.max(...entries.map((e) => e[1]));
+        entries.forEach(([label, count], idx) => {
+          const y = 26 + idx * 42;
+          const barLen = Math.max(24, Math.round((count / maxVal) * (c2.width - 190)));
+          ctx.fillStyle = "#8b5cf6";
+          ctx.fillRect(150, y, barLen, 22);
+          ctx.fillStyle = state.theme === "light" ? "#0f172a" : "#f1f5f9";
+          ctx.font = "12px Inter, sans-serif";
+          ctx.fillText(label.slice(0, 18), 10, y + 15);
+          ctx.fillText(`${count}`, 156 + barLen, y + 15);
+        });
+      }
+    }
+
+    /* ========================================================================
+       STUDY PLANNER & PROFILE
+       ======================================================================== */
+    function renderPlanner() {
+      const listEl = document.getElementById("plannerTasksList");
+      document.getElementById("weeklyHoursSummary").textContent = `${state.studyHoursWeek.toFixed(1)} Hours Logged`;
+
+      listEl.innerHTML = state.tasks
+        .map(
+          (t) => `
+          <div class="card-elevated" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
+              <input type="checkbox" class="task-toggle-cb" data-tid="${t.id}" ${t.done ? "checked" : ""} />
+              <span style="font-size:0.86rem; ${t.done ? "text-decoration:line-through; color:var(--text-muted);" : "font-weight:600;"}">${t.text}</span>
+            </label>
+            <span class="badge ${t.subject === "Mathematics" ? "badge-blue" : "badge-emerald"}">${t.subject}</span>
+          </div>`
+        )
+        .join("");
+
+      listEl.querySelectorAll(".task-toggle-cb").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const target = state.tasks.find((x) => x.id === cb.dataset.tid);
+          if (target) {
+            target.done = cb.checked;
+            saveState();
+            renderPlanner();
+          }
+        });
+      });
+    }
+
+    function renderProfile() {
+      document.getElementById("profileNameInput").value = state.profile.name;
+      document.getElementById("profilePhotoUrlInput").value = state.profile.photoURL || "";
+      document.getElementById("profileTargetInput").value = state.profile.targetScore;
+      document.getElementById("sidebarStudentName").textContent = state.profile.name;
+
+      const signedIn = Boolean(state.profile.email);
+      document.getElementById("authAccountLabel").textContent = signedIn ? `${state.profile.name} (Google Connected)` : "Guest / Local Session";
+      document.getElementById("authEmailLabel").textContent = signedIn ? state.profile.email : "Connect Google or update username & profile picture below";
+      document.getElementById("sidebarSyncStatus").textContent = signedIn ? "Google Account Linked" : "Local Session • Sync Ready";
+      document.getElementById("firebaseSignOutBtn").style.display = signedIn ? "inline-flex" : "none";
+
+      const initials = state.profile.name
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2) || "ST";
+
+      const applyAvatarEl = (el) => {
+        if (!el) return;
+        if (state.profile.photoURL) {
+          el.innerHTML = `<img src="${state.profile.photoURL}" alt="${state.profile.name}" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.textContent='${initials}'" />`;
+        } else {
+          el.textContent = initials;
+        }
+      };
+
+      applyAvatarEl(document.getElementById("sidebarAvatar"));
+      applyAvatarEl(document.getElementById("profileAvatarPreview"));
+    }
+
+    /* ========================================================================
+       EVENT LISTENERS & INITIALISATION
+       ======================================================================== */
+    function bindEvents() {
+      // Sidebar navigation
+      document.querySelectorAll("#sidebarNav .nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      // Jump view buttons
+      document.querySelectorAll("[data-jump-view]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.jumpView));
+      });
+
+      // Mobile drawer
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebarBackdrop");
+      document.getElementById("openSidebarBtn").addEventListener("click", () => {
+        sidebar.classList.add("open");
+        backdrop.classList.add("open");
+      });
+      backdrop.addEventListener("click", () => {
+        sidebar.classList.remove("open");
+        backdrop.classList.remove("open");
+      });
+
+      // Theme toggle
+      document.getElementById("themeToggleBtn").addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+
+      // Continue learning
+      document.getElementById("continueLearningBtn").addEventListener("click", () => {
+        const ch = findChapterById(state.currentChapterId);
+        const isMaths = CURRICULUM_DATA.mathematics.some((x) => x.id === ch.id);
+        openChapter(ch.id, isMaths ? "Mathematics" : "Social Science");
+      });
+      document.getElementById("openCurrentChapterBtn").addEventListener("click", () => {
+        switchView("chapter");
+      });
+
+      // Daily mission
+      const markMissionDone = () => {
+        if (!state.missionCompletedToday) {
+          state.missionCompletedToday = true;
+          state.streakDays += 1;
+          state.studyHoursWeek += 0.5;
+          saveState();
+          renderDashboard();
+          showToast("Daily Centum Mission completed! +0.5h & streak updated.");
+        } else {
+          showToast("Daily mission is already completed for today.");
+        }
+      };
+      document.getElementById("completeMissionBtn").addEventListener("click", markMissionDone);
+      document.getElementById("dailyMissionBtn").addEventListener("click", markMissionDone);
+
+      // Maths sliders & trig quiz
+      ["sliderA", "sliderB", "sliderC"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", drawQuadraticGraph);
+      });
+      document.getElementById("trigAngleSlider").addEventListener("input", renderTrigLab);
+      document.getElementById("quizTrigBtn").addEventListener("click", () => {
+        state.attemptsCorrect += 1;
+        state.attemptsTotal += 1;
+        saveState();
+        document.getElementById("trigQuizFeedback").innerHTML =
+          `<span style="color:var(--accent-emerald);">✓ sin²θ + cos²θ = 1 holds for all real θ!</span>`;
+      });
+
+      // SST discipline tabs & map challenge
+      document.querySelectorAll("#sstDisciplineTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.sstDiscipline = btn.dataset.discipline;
+          document.querySelectorAll("#sstDisciplineTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSocialScienceSyllabus();
+        });
+      });
+
+      document.getElementById("startMapChallengeBtn").addEventListener("click", () => {
+        const pool = CURRICULUM_DATA.mapLocations;
+        mapChallengeTarget = pool[Math.floor(Math.random() * pool.length)];
+        document.getElementById("mapPromptText").textContent = `Clue: ${mapChallengeTarget.info} — Click the matching location pin!`;
+        showToast("Map recall challenge started");
+      });
+
+      // Chapter workspace tabs, tier & completion
+      document.querySelectorAll("#chapterTabs .tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.currentChapterTab = btn.dataset.ctab;
+          saveState();
+          renderChapterWorkspace();
+        });
+      });
+
+      document.getElementById("chapterTierSelect").addEventListener("change", (e) => {
+        state.currentTier = e.target.value;
+        saveState();
+        renderChapterWorkspace();
+      });
+
+      document.getElementById("toggleChapterCompleteBtn").addEventListener("click", () => {
+        const id = state.currentChapterId;
+        if (state.completedChapters.includes(id)) {
+          state.completedChapters = state.completedChapters.filter((x) => x !== id);
+          showToast("Chapter marked in-progress");
+        } else {
+          state.completedChapters.push(id);
+          showToast("Chapter marked completed!");
+        }
+        saveState();
+        renderChapterWorkspace();
+        renderDashboard();
+      });
+
+      // Question bank filters
+      ["qbSearchInput", "qbSubjectFilter", "qbDifficultyFilter", "qbSourceFilter"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderQuestionBank);
+        document.getElementById(id).addEventListener("change", renderQuestionBank);
+      });
+
+      document.getElementById("filterBookmarkedBtn").addEventListener("click", (e) => {
+        state.onlyBookmarked = !state.onlyBookmarked;
+        e.currentTarget.classList.toggle("btn-primary", state.onlyBookmarked);
+        renderQuestionBank();
+      });
+
+      document.getElementById("generateCustomSetBtn").addEventListener("click", () => {
+        document.getElementById("qbSearchInput").value = "";
+        document.getElementById("qbSubjectFilter").value = "ALL";
+        document.getElementById("qbDifficultyFilter").value = "ALL";
+        document.getElementById("qbSourceFilter").value = "ALL";
+        state.onlyBookmarked = false;
+        renderQuestionBank();
+        showToast("Loaded curated multi-mark CBSE practice set");
+      });
+
+      // Mock test controls
+      document.getElementById("prevMockQBtn").addEventListener("click", () => {
+        if (state.mockIndex > 0) {
+          state.mockIndex -= 1;
+          saveState();
+          renderMockTest();
+        }
+      });
+
+      document.getElementById("saveNextMockQBtn").addEventListener("click", () => {
+        if (state.mockIndex < CURRICULUM_DATA.mockQuestions.length - 1) {
+          state.mockIndex += 1;
+          saveState();
+          renderMockTest();
+        } else {
+          showToast("Reached last question — click Submit Paper to evaluate");
+        }
+      });
+
+      document.getElementById("markReviewBtn").addEventListener("click", () => {
+        const curr = CURRICULUM_DATA.mockQuestions[state.mockIndex];
+        state.mockReviewed[curr.id] = !state.mockReviewed[curr.id];
+        saveState();
+        renderMockTest();
+      });
+
+      document.getElementById("submitMockTestBtn").addEventListener("click", submitMockTest);
+
+      document.getElementById("resetMockTestBtn").addEventListener("click", () => {
+        state.mockIndex = 0;
+        state.mockAnswers = {};
+        state.mockReviewed = {};
+        state.mockSecondsLeft = 180 * 60;
+        document.getElementById("mockResultPanel").style.display = "none";
+        saveState();
+        renderMockTest();
+        showToast("Mock attempt reset");
+      });
+
+      // AI Tutor
+      document.getElementById("sendAiPromptBtn").addEventListener("click", () => {
+        sendAiMessage(document.getElementById("aiChatInput").value);
+      });
+      document.getElementById("aiChatInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") sendAiMessage(e.target.value);
+      });
+      document.querySelectorAll(".quick-prompt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => sendAiMessage(btn.dataset.prompt));
+      });
+
+      // Mistakes & Flashcards
+      document.getElementById("addMistakeBtn").addEventListener("click", () => {
+        const topic = document.getElementById("mistakeTopicInput").value.trim();
+        const note = document.getElementById("mistakeNoteInput").value.trim();
+        if (!topic || !note) {
+          showToast("Please enter both topic and mistake note");
+          return;
+        }
+        state.mistakes.unshift({
+          id: `m-${Date.now()}`,
+          subject: document.getElementById("mistakeSubjectSelect").value,
+          type: document.getElementById("mistakeTypeSelect").value,
+          topic,
+          note
+        });
+        document.getElementById("mistakeTopicInput").value = "";
+        document.getElementById("mistakeNoteInput").value = "";
+        saveState();
+        renderMistakes();
+        renderDashboard();
+        showToast("Saved mistake to Mistake Notebook");
+      });
+
+      document.getElementById("flipFlashcardBtn").addEventListener("click", () => {
+        state.flashcardRevealed = !state.flashcardRevealed;
+        saveState();
+        renderFlashcard();
+      });
+      document.getElementById("prevFlashcardBtn").addEventListener("click", () => {
+        state.flashcardIndex -= 1;
+        state.flashcardRevealed = false;
+        saveState();
+        renderFlashcard();
+      });
+      document.getElementById("nextFlashcardBtn").addEventListener("click", () => {
+        state.flashcardIndex += 1;
+        state.flashcardRevealed = false;
+        saveState();
+        renderFlashcard();
+      });
+
+      // Planner tasks & session timer
+      document.getElementById("addTaskBtn").addEventListener("click", () => {
+        const text = document.getElementById("newTaskInput").value.trim();
+        if (!text) return;
+        state.tasks.unshift({
+          id: `t-${Date.now()}`,
+          text,
+          subject: document.getElementById("newTaskSubject").value,
+          done: false
+        });
+        document.getElementById("newTaskInput").value = "";
+        saveState();
+      // Profile save & Google Auth
+      document.getElementById("googleLoginBtn").addEventListener("click", () => {
+        if (typeof window.centumGoogleSignIn === "function") {
+          window.centumGoogleSignIn();
+        }
+      });
+
+      document.getElementById("firebaseSignOutBtn").addEventListener("click", () => {
+        if (typeof window.centumSignOut === "function") {
+          window.centumSignOut();
+        }
+      });
+
+      document.querySelectorAll(".preset-avatar-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const url = btn.dataset.photo || "";
+          document.getElementById("profilePhotoUrlInput").value = url;
+          state.profile.photoURL = url;
+          saveState();
+          renderProfile();
+          showToast(url ? "Preset profile picture selected" : "Switched to initials avatar");
+        });
+      });
+
+      document.getElementById("saveProfileBtn").addEventListener("click", () => {
+        const name = document.getElementById("profileNameInput").value.trim() || "CBSE Scholar";
+        const photoURL = document.getElementById("profilePhotoUrlInput").value.trim();
+        const target = Math.min(500, Math.max(300, parseInt(document.getElementById("profileTargetInput").value, 10) || 495));
+        state.profile.name = name;
+        state.profile.photoURL = photoURL;
+        state.profile.targetScore = target;
+        saveState();
+        renderProfile();
+        if (typeof window.centumSyncProfileToCloud === "function") {
+          window.centumSyncProfileToCloud();
+        }
+        showToast("Username & profile updated");
+      });
+
+      window.addEventListener("resize", () => {
+        if (state.activeView === "mathematics") drawQuadraticGraph();
+        if (state.activeView === "analytics") renderAnalytics();
+      });
+    }
+
+    // Boot application
+    document.addEventListener("DOMContentLoaded", () => {
+      applyTheme(state.theme);
+      renderProfile();
+      bindEvents();
+      switchView(state.activeView || "dashboard");
+    });
+  </script>
+</body>
+</html>
