@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CENTUM – The Board Exam Learning OS | Class 10 CBSE 2027</title>
+  <title>PrimeED – Class 10 CBSE Learning OS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -387,6 +387,7 @@
        CARDS, BUTTONS, BADGES & GRIDS
        ========================================================================== */
     .card {
+      min-width: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -619,6 +620,7 @@
       padding: 12px 14px;
       font-family: var(--font-mono);
       font-size: 0.88rem;
+      overflow-wrap: anywhere;
       margin: 8px 0;
     }
 
@@ -804,7 +806,7 @@
         display: inline-flex;
       }
       .grid-2, .grid-3, .grid-4 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .content-area {
         padding: 16px;
@@ -827,9 +829,9 @@
     <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
       <div class="sidebar-header">
         <div class="brand">
-          <div class="brand-mark">C</div>
+          <div class="brand-mark">P</div>
           <div>
-            <div class="brand-title">CENTUM</div>
+            <div class="brand-title">PrimeED</div>
             <div class="brand-sub">CBSE 2027 • 500/500 OS</div>
           </div>
         </div>
@@ -870,7 +872,7 @@
           <span class="nav-item-left"><span>📝</span><span>Mock Exam Centre</span></span>
         </button>
         <button class="nav-item" data-view="ai-tutor">
-          <span class="nav-item-left"><span>🤖</span><span>CBSE AI Tutor</span></span>
+          <span class="nav-item-left"><span>🤖</span><span>CBSE Mentor</span></span>
         </button>
         <button class="nav-item" data-view="revision">
           <span class="nav-item-left"><span>🧠</span><span>Mistakes & Revision</span></span>
@@ -887,8 +889,8 @@
         <div class="student-mini">
           <div class="avatar" id="sidebarAvatar">AR</div>
           <div style="min-width:0; flex:1;">
-            <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebarStudentName">Aarav Sharma</div>
-            <div style="font-size:0.72rem; color:var(--text-secondary);" id="sidebarSyncStatus">Local Session • Sync Ready</div>
+            <div style="font-size:0.84rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebarStudentName">PrimeED Student</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);" id="sidebarSyncStatus">Local database • Sync off</div>
           </div>
         </div>
       </div>
@@ -958,7 +960,7 @@
             <div class="card">
               <div class="kpi-label">LATEST MOCK SCORE</div>
               <div class="kpi-value" id="kpiMockScore">— / 80</div>
-              <div class="badge badge-violet" style="margin:6px 0;">Target: 78+ / 80 per paper</div>
+              <div class="badge badge-violet" id="kpiTargetScore" style="margin:6px 0;">Target: 495 / 500 overall</div>
               <div class="kpi-sub" id="kpiMockMeta">No mock test submitted yet</div>
             </div>
           </div>
@@ -1005,7 +1007,7 @@
             <div class="card">
               <div class="section-header" style="margin-bottom:12px;">
                 <div>
-                  <h3 style="font-size:1.05rem; font-weight:700;">⚡ Daily Centum Mission</h3>
+                  <h3 style="font-size:1.05rem; font-weight:700;">⚡ Daily PrimeED Mission</h3>
                   <p class="section-subtitle">High-yield daily drill for 100/100 board precision</p>
                 </div>
                 <span class="badge badge-emerald" id="missionBadge">Pending</span>
@@ -1016,7 +1018,7 @@
                   Solve 3 CBSE Competency/PYQ items + Revise 1 Formula & 1 Map Pin
                 </div>
                 <p style="font-size:0.82rem; color:var(--text-secondary);">
-                  Completing your daily mission boosts your streak, adds +0.5h focused study credit, and updates your readiness index.
+                  Completing your daily mission updates your daily streak. Log actual study time in the planner.
                 </p>
               </div>
 
@@ -1191,12 +1193,20 @@
           <div class="section-header">
             <div>
               <h2 class="section-title">CBSE Question Bank & Custom Sets</h2>
-              <p class="section-subtitle">Filter by subject, chapter, marks, difficulty, and source tag (Official PYQ vs Practice).</p>
+              <p class="section-subtitle">Filter the included practice set, then use official CBSE and NCERT resources for more questions.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button class="btn btn-sm btn-outline" id="filterBookmarkedBtn">★ Bookmarked (<span id="bookmarkCountLabel">0</span>)</button>
               <button class="btn btn-sm btn-primary" id="generateCustomSetBtn">⚡ Build 5-Q Custom Drill</button>
             </div>
+          </div>
+
+          <div class="card-elevated" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:18px;">
+            <strong style="font-size:0.82rem;">Official study resources</strong>
+            <a class="badge badge-blue" href="https://cbseacademic.nic.in/" target="_blank" rel="noopener noreferrer">CBSE Academic</a>
+            <a class="badge badge-emerald" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">NCERT Textbooks</a>
+            <a class="badge badge-violet" href="https://diksha.gov.in/" target="_blank" rel="noopener noreferrer">DIKSHA</a>
+            <span style="font-size:0.75rem; color:var(--text-secondary);">External links open the source site; PrimeED does not copy or claim ownership of their materials.</span>
           </div>
 
           <div class="card" style="margin-bottom:18px;">
@@ -1287,8 +1297,8 @@
         <section id="view-ai-tutor" class="view-section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">CENTUM CBSE AI Mentor & Answer Evaluator</h2>
-              <p class="section-subtitle">NCERT-grounded explanations, step-by-step hints, HOTS prompts, and CBSE marking-scheme checks.</p>
+              <h2 class="section-title">PrimeED CBSE Mentor & Answer Evaluator</h2>
+              <p class="section-subtitle">Built-in NCERT study prompts and CBSE guidance. This offline mentor is rule-based, not a live AI or web search.</p>
             </div>
             <span class="badge badge-violet">NCERT Marking Rubric</span>
           </div>
@@ -1302,7 +1312,7 @@
 
             <div id="aiChatBox" class="chat-box">
               <div class="msg msg-ai">
-                Namaste! I am your <strong>CENTUM Class 10 CBSE Mentor</strong>. Ask me a Maths or Social Science doubt, request a HOTS question, or paste a 3/5-mark answer for CBSE marking-scheme evaluation.
+                Namaste! I am your <strong>PrimeED Class 10 CBSE Mentor</strong>. Ask me a Maths or Social Science doubt, request a HOTS question, or paste a 3/5-mark answer for CBSE marking-scheme evaluation.
               </div>
             </div>
 
@@ -1430,7 +1440,7 @@
               </p>
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
                 <button class="btn btn-emerald" id="startSessionBtn">▶ Start Study Session</button>
-                <button class="btn btn-outline" id="pauseSessionBtn">⏸ Pause / Log +0.5h</button>
+                <button class="btn btn-outline" id="pauseSessionBtn">⏸ Pause & Log Time</button>
               </div>
               <div class="card-elevated">
                 <div style="font-size:0.8rem; color:var(--text-secondary);">Weekly Study Summary</div>
@@ -1446,14 +1456,14 @@
         <section id="view-profile" class="view-section">
           <div class="section-header">
             <div>
-              <h2 class="section-title">Student Profile & Cloud Sync Configuration</h2>
-              <p class="section-subtitle">Manage learner profile, CBSE stream/target, and optional Firebase Auth + Firestore cloud sync.</p>
+              <h2 class="section-title">Student Profile & Data Sync</h2>
+              <p class="section-subtitle">Your learning profile and progress stay in this browser unless you enable optional Google sign-in and Firestore sync.</p>
             </div>
           </div>
 
           <div class="grid-2">
             <div class="card">
-              <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">Learner Profile & Google Auth</h3>
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:12px;">Learner Profile & Google Sign-In</h3>
               <div class="card-elevated" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
                 <div style="display:flex; align-items:center; gap:12px;">
                   <div class="avatar" id="profileAvatarPreview" style="width:48px; height:48px; font-size:1rem; overflow:hidden;">AR</div>
@@ -1462,6 +1472,7 @@
                     <div style="font-size:0.75rem; color:var(--text-secondary);" id="authEmailLabel">Sign in with Google to link your CBSE 2027 account</div>
                   </div>
                 </div>
+                <p style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:12px;">New Google accounts are created automatically the first time you continue with Google.</p>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                   <button class="btn btn-sm btn-primary" id="googleLoginBtn">G Continue with Google</button>
                   <button class="btn btn-sm btn-outline" id="firebaseSignOutBtn" style="display:none;">Sign Out</button>
@@ -1490,10 +1501,11 @@
             </div>
 
             <div class="card">
-              <h3 style="font-size:1rem; font-weight:700; margin-bottom:8px;">Firebase Modular SDK & Architecture Notes</h3>
+              <h3 style="font-size:1rem; font-weight:700; margin-bottom:8px;">Optional Google Account & Cloud Database</h3>
               <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:10px;">
-                This single-file bundle runs cleanly in any browser with zero build tools. In the full multi-file project (<code>js/firebase-config.js</code>, <code>js/auth.js</code>, <code>data/mathematics.json</code>, <code>data/social-science.json</code>), user progress syncs with Firestore under <code>artifacts/{appId}/users/{userId}/...</code>.
+                Google sign-in uses Firebase Authentication (Google profile/email only); it never requests Gmail, Drive, or other Google account data. When configured, PrimeED syncs this app's profile, progress, bookmarks, planner, and mock-test state to your private Firestore user record.
               </p>
+              <p style="font-size:0.78rem; color:var(--text-secondary); margin-bottom:10px;">To enable cloud sync, set <code>window.PRIMEED_FIREBASE_CONFIG</code> before the Firebase module, enable Google in Firebase Authentication, create a Firestore database, and authorize your localhost/HTTPS domain. Without this setup, the app still saves locally in its browser database.</p>
               <div class="formula-box" style="font-size:0.75rem;">
                 match /artifacts/{appId}/users/{userId}/{document=**} {<br/>
                 &nbsp;&nbsp;allow read, write: if request.auth != null && request.auth.uid == userId;<br/>
@@ -1516,48 +1528,67 @@
       GoogleAuthProvider,
       signInWithPopup,
       signOut,
-      updateProfile,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     let auth = null;
     let db = null;
     let currentFirebaseUser = null;
 
     try {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "centum-cbse-2027";
-      if (typeof __firebase_config !== "undefined" && __firebase_config) {
-        const cfg = typeof __firebase_config === "string" ? JSON.parse(__firebase_config) : __firebase_config;
+        const injectedConfig = window.PRIMEED_FIREBASE_CONFIG || (typeof __firebase_config !== "undefined" ? __firebase_config : null);
+        const appId = window.PRIMEED_APP_ID || (typeof __app_id !== "undefined" ? __app_id : "primeed-cbse-2027");
+        if (injectedConfig) {
+          const cfg = typeof injectedConfig === "string" ? JSON.parse(injectedConfig) : injectedConfig;
         const app = initializeApp(cfg);
         auth = getAuth(app);
         db = getFirestore(app);
 
-        onAuthStateChanged(auth, (user) => {
+          onAuthStateChanged(auth, async (user) => {
+            await window.primeEDReady;
           currentFirebaseUser = user;
+            window.primeEDAuthenticated = Boolean(user);
+            window.primeEDCloudReady = false;
           if (user) {
+              if (state.cloudUserId && state.cloudUserId !== user.uid) {
+                window.primeEDResetForAccount();
+              }
             state.profile.name = user.displayName || state.profile.name;
             state.profile.photoURL = user.photoURL || state.profile.photoURL || "";
             state.profile.email = user.email || "";
-            saveState();
+              const stateRef = doc(db, "artifacts", appId, "users", user.uid, "data", "state");
+              try {
+                const cloudState = await getDoc(stateRef);
+                if (cloudState.exists()) {
+                  window.primeEDApplyState(cloudState.data().appState);
+                } else {
+                  await setDoc(stateRef, { appState: window.primeEDExportState(), updatedAt: Date.now() });
+                }
+                state.cloudUserId = user.uid;
+                window.primeEDCloudReady = true;
+                state.profile.name = user.displayName || state.profile.name;
+                state.profile.photoURL = user.photoURL || state.profile.photoURL || "";
+                state.profile.email = user.email || "";
+                showToast("PrimeED progress synced with your Google account");
+              } catch (err) {
+                console.error("PrimeED cloud restore failed:", err);
+                showToast("Cloud sync failed. Your browser copy is still available.");
+              }
+              saveState();
           }
           renderProfile();
         });
       }
-      window.__centumAppId = appId;
+        window.__primeEDAppId = appId;
     } catch (err) {
-      // Continues in local/session mode if Firebase config is not injected
+        console.error("PrimeED Firebase setup failed:", err);
+        window.primeEDFirebaseError = err;
     }
 
     window.centumGoogleSignIn = async function () {
       if (!auth) {
-        // Graceful local Google account simulation when running without external Firebase config
-        state.profile.name = state.profile.name || "Aarav Sharma";
-        state.profile.email = "aarav.cbse2027@gmail.com";
-        state.profile.photoURL = state.profile.photoURL || "https://placehold.co/96x96/2563eb/ffffff?text=AS";
-        saveState();
-        renderProfile();
-        showToast("Signed in with Google account (Local Session)");
+          showToast("Google sign-in needs Firebase configuration. Local saving is active.");
         return;
       }
 
@@ -1569,11 +1600,11 @@
         state.profile.email = result.user.email || "";
         state.profile.photoURL = result.user.photoURL || state.profile.photoURL || "";
         saveState();
-        await window.centumSyncProfileToCloud();
         renderProfile();
         showToast(`Signed in as ${state.profile.name}`);
       } catch (err) {
-        showToast("Google sign-in cancelled or unavailable in preview");
+          console.error("PrimeED Google sign-in failed:", err);
+          showToast("Google sign-in failed. Check Firebase setup and try again.");
       }
     };
 
@@ -1583,38 +1614,26 @@
           await signOut(auth);
         }
       } catch (err) {
-        // Ignore sign-out errors
+          console.error("PrimeED Google sign-out failed:", err);
+          showToast("Could not sign out. Please try again.");
+          return;
       }
       currentFirebaseUser = null;
       state.profile.email = "";
+        window.primeEDCloudReady = false;
       saveState();
       renderProfile();
       showToast("Signed out");
     };
 
-    window.centumSyncProfileToCloud = async function () {
-      if (!db || !currentFirebaseUser) return;
+      window.primeEDSyncCloud = async function () {
+        if (!db || !currentFirebaseUser || !window.primeEDCloudReady) return;
       try {
-        const appId = window.__centumAppId || "centum-cbse-2027";
-        const userRef = doc(db, "artifacts", appId, "users", currentFirebaseUser.uid, "profile", "info");
-        await setDoc(
-          userRef,
-          {
-            name: state.profile.name,
-            photoURL: state.profile.photoURL || "",
-            targetScore: state.profile.targetScore,
-            updatedAt: Date.now()
-          },
-          { merge: true }
-        );
-        if (currentFirebaseUser && (state.profile.name || state.profile.photoURL)) {
-          await updateProfile(currentFirebaseUser, {
-            displayName: state.profile.name,
-            photoURL: state.profile.photoURL || null
-          });
-        }
+          const stateRef = doc(db, "artifacts", window.__primeEDAppId, "users", currentFirebaseUser.uid, "data", "state");
+          await setDoc(stateRef, { appState: window.primeEDExportState(), updatedAt: Date.now() });
       } catch (err) {
-        // Ignore cloud sync errors in restricted environments
+          console.error("PrimeED cloud save failed:", err);
+          showToast("Cloud save failed. Your browser copy is still available.");
       }
     };
   </script>
@@ -2826,74 +2845,184 @@
       currentTier: "NCERT",
       sstDiscipline: "All",
       profile: {
-        name: "Aarav Sharma",
+        name: "PrimeED Student",
         targetScore: 495,
         photoURL: "",
         email: ""
       },
-      completedChapters: ["math-01", "sst-g1"],
-      streakDays: 7,
-      studyHoursWeek: 14.5,
+      cloudUserId: "",
+      completedChapters: [],
+      streakDays: 0,
+      studyHoursWeek: 0,
       missionCompletedToday: false,
-      attemptsCorrect: 14,
-      attemptsTotal: 18,
+      missionDate: "",
+      attemptsCorrect: 0,
+      attemptsTotal: 0,
       latestMock: null,
-      bookmarks: ["q-101", "sst-h2"],
+      bookmarks: [],
+      mistakes: [],
       onlyBookmarked: false,
-      mistakes: [
-        {
-          id: "m-1",
-          subject: "Mathematics",
-          type: "Calculation Error",
-          topic: "Quadratic Equations",
-          note: "Forgot negative sign while substituting b = -4 into b² - 4ac."
-        },
-        {
-          id: "m-2",
-          subject: "Social Science",
-          type: "Missing Keywords",
-          topic: "Nationalism in India",
-          note: "Mentioned Salt March but missed 'boycott of foreign goods' and 'revenue refusal' in 5-mark answer."
-        }
-      ],
-      tasks: [
-        { id: "t-1", text: "Complete Quadratic Equations discriminant practice", subject: "Mathematics", done: false },
-        { id: "t-2", text: "Revise History & Geography map locations", subject: "Social Science", done: false },
-        { id: "t-3", text: "Attempt 1 timed mock section", subject: "Mathematics", done: true }
-      ],
+      customQuestionIds: null,
+      chapterQuizAnswers: {},
+      tasks: [],
       flashcardIndex: 0,
       flashcardRevealed: false,
       mockIndex: 0,
       mockAnswers: {},
       mockReviewed: {},
-      mockSecondsLeft: 180 * 60
+      mockSecondsLeft: 180 * 60,
+      mockDeadline: null,
+      mockSubmitted: false,
+      sessionStartedAt: null
     };
 
-    let state = loadInitialState();
+    let state = { ...DEFAULT_STATE, profile: { ...DEFAULT_STATE.profile } };
     let mockInterval = null;
     let sessionInterval = null;
     let sessionSeconds = 0;
     let mapChallengeTarget = null;
+    let primeEDDatabase = null;
+    let cloudSyncTimeout = null;
+    let storageWarningShown = false;
+    window.primeEDAuthenticated = false;
+    let resolvePrimeEDReady;
+    window.primeEDReady = new Promise((resolve) => {
+      resolvePrimeEDReady = resolve;
+    });
 
-    function loadInitialState() {
+    function normalizeState(saved) {
+      return {
+        ...DEFAULT_STATE,
+        ...saved,
+        profile: { ...DEFAULT_STATE.profile, ...(saved.profile || {}) }
+      };
+    }
+
+    function openPrimeEDDatabase() {
+      return new Promise((resolve, reject) => {
+        const request = window.indexedDB.open("primeed-learning", 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains("app-state")) {
+            request.result.createObjectStore("app-state");
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error("Could not open PrimeED database"));
+      });
+    }
+
+    function readDatabaseState(database) {
+      return new Promise((resolve, reject) => {
+        const request = database.transaction("app-state", "readonly").objectStore("app-state").get("current");
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error || new Error("Could not read PrimeED database"));
+      });
+    }
+
+    async function restoreState() {
+      let saved = null;
       try {
-        const raw = window.sessionStorage.getItem("centum_os_state_v1");
-        if (raw) {
-          return { ...DEFAULT_STATE, ...JSON.parse(raw) };
-        }
+        primeEDDatabase = await openPrimeEDDatabase();
+        saved = await readDatabaseState(primeEDDatabase);
       } catch (err) {
-        // Fallback cleanly to default state
+        console.error("PrimeED local database unavailable:", err);
+        storageWarningShown = true;
+        showToast("Browser database unavailable; using browser storage instead.");
       }
-      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+      if (!saved) {
+        try {
+          const raw = window.localStorage.getItem("primeed_os_state_v1");
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {
+          console.error("PrimeED browser-storage restore failed:", err);
+          showToast("Could not restore the browser backup.");
+        }
+      }
+
+      if (!saved) {
+        try {
+          const legacy = window.sessionStorage.getItem("centum_os_state_v1");
+          if (legacy) saved = JSON.parse(legacy);
+        } catch (err) {
+          console.error("PrimeED legacy-state migration failed:", err);
+          showToast("Could not migrate the previous session data.");
+        }
+      }
+
+      state = normalizeState(saved || {});
+      const today = getLocalDateKey();
+      if (!state.missionDate) state.missionDate = state.missionCompletedToday ? today : "";
+      if (state.missionDate && state.missionDate !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        const yesterdayKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+        if (state.missionDate !== yesterdayKey) {
+          state.streakDays = 0;
+          state.missionDate = "";
+        }
+        state.missionCompletedToday = false;
+      }
+      saveState();
     }
 
     function saveState() {
+      const serialized = JSON.stringify(state);
       try {
-        window.sessionStorage.setItem("centum_os_state_v1", JSON.stringify(state));
+        window.localStorage.setItem("primeed_os_state_v1", serialized);
       } catch (err) {
-        // Ignore storage quota issues in restricted iframes
+        console.error("PrimeED browser backup save failed:", err);
+        if (!storageWarningShown) {
+          storageWarningShown = true;
+          showToast("Browser backup could not be saved. Check available storage.");
+        }
+      }
+
+      if (primeEDDatabase) {
+        try {
+          const transaction = primeEDDatabase.transaction("app-state", "readwrite");
+          transaction.objectStore("app-state").put(state, "current");
+          transaction.onerror = () => {
+            console.error("PrimeED local database save failed:", transaction.error);
+            if (!storageWarningShown) {
+              storageWarningShown = true;
+              showToast("Local database save failed. Check available storage.");
+            }
+          };
+        } catch (err) {
+          console.error("PrimeED local database save failed:", err);
+          if (!storageWarningShown) {
+            storageWarningShown = true;
+            showToast("Local database save failed. Check available storage.");
+          }
+        }
+      }
+
+      if (typeof window.primeEDSyncCloud === "function") {
+        clearTimeout(cloudSyncTimeout);
+        cloudSyncTimeout = setTimeout(() => window.primeEDSyncCloud(), 500);
       }
     }
+
+    function getLocalDateKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    }
+
+    window.primeEDExportState = () => JSON.parse(JSON.stringify(state));
+    window.primeEDApplyState = (saved) => {
+      if (!saved || typeof saved !== "object") return;
+      state = normalizeState(saved);
+      saveState();
+      applyTheme(state.theme);
+      renderProfile();
+      switchView(state.activeView || "dashboard");
+      if (state.sessionStartedAt) startStudySessionClock();
+    };
+    window.primeEDResetForAccount = () => {
+      state = normalizeState({});
+      saveState();
+    };
 
     function showToast(message) {
       const container = document.getElementById("toastContainer");
@@ -2906,6 +3035,16 @@
       }, 3200);
     }
 
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
     /* ========================================================================
        NAVIGATION, THEME & SIDEBAR
        ======================================================================== */
@@ -2916,7 +3055,7 @@
       "chapter": "Chapter Workspace",
       "practice": "Question Bank",
       "mock-test": "Mock Examination Centre",
-      "ai-tutor": "CBSE AI Tutor",
+      "ai-tutor": "CBSE Mentor",
       "revision": "Mistakes & Smart Revision",
       "analytics": "Performance Analytics",
       "planner": "Study Planner",
@@ -3014,6 +3153,7 @@
       document.getElementById("kpiAccuracy").textContent = `${m.accuracyPct}%`;
       document.getElementById("kpiAccuracyBar").style.width = `${m.accuracyPct}%`;
       document.getElementById("kpiAttempts").textContent = `${state.attemptsCorrect} / ${state.attemptsTotal} correct responses`;
+      document.getElementById("kpiTargetScore").textContent = `Target: ${state.profile.targetScore} / 500 overall`;
 
       if (state.latestMock) {
         document.getElementById("kpiMockScore").textContent = `${state.latestMock.score} / ${state.latestMock.total}`;
@@ -3079,7 +3219,7 @@
             .map(
               (t) => `
               <div class="card-elevated" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-                <span style="font-size:0.84rem; ${t.done ? "text-decoration:line-through; color:var(--text-muted);" : "font-weight:600;"}">${t.text}</span>
+                <span style="font-size:0.84rem; ${t.done ? "text-decoration:line-through; color:var(--text-muted);" : "font-weight:600;"}">${escapeHTML(t.text)}</span>
                 <span class="badge ${t.subject === "Mathematics" ? "badge-blue" : "badge-emerald"}">${t.subject}</span>
               </div>`
             )
@@ -3350,10 +3490,14 @@
           `<div id="chapQuizResult" style="font-size:0.86rem; font-weight:600;"></div>`;
 
         container.querySelectorAll(".chap-quiz-opt").forEach((btn) => {
+          const previousAnswer = state.chapterQuizAnswers[ch.id];
+          btn.disabled = previousAnswer !== undefined;
           btn.addEventListener("click", () => {
+            if (state.chapterQuizAnswers[ch.id] !== undefined) return;
             const chosen = parseInt(btn.dataset.idx, 10);
             state.attemptsTotal += 1;
             const resEl = document.getElementById("chapQuizResult");
+            state.chapterQuizAnswers[ch.id] = chosen;
             if (chosen === qItem.answer) {
               state.attemptsCorrect += 1;
               resEl.innerHTML = `<span style="color:var(--accent-emerald);">✓ Correct!</span> ${qItem.explanation}`;
@@ -3361,8 +3505,16 @@
               resEl.innerHTML = `<span style="color:var(--accent-rose);">✗ Incorrect.</span> ${qItem.explanation}`;
             }
             saveState();
+            container.querySelectorAll(".chap-quiz-opt").forEach((option) => { option.disabled = true; });
           });
         });
+        const previousAnswer = state.chapterQuizAnswers[ch.id];
+        if (previousAnswer !== undefined) {
+          document.getElementById("chapQuizResult").innerHTML =
+            previousAnswer === qItem.answer
+              ? `<span style="color:var(--accent-emerald);">✓ Correct!</span> ${qItem.explanation}`
+              : `<span style="color:var(--accent-rose);">✗ Incorrect.</span> ${qItem.explanation}`;
+        }
       }
     }
 
@@ -3376,8 +3528,12 @@
       const src = document.getElementById("qbSourceFilter").value;
 
       document.getElementById("bookmarkCountLabel").textContent = state.bookmarks.length;
+      document.getElementById("generateCustomSetBtn").textContent = state.customQuestionIds
+        ? "Show Full Question Bank"
+        : "⚡ Build 5-Q Custom Drill";
 
       const list = CURRICULUM_DATA.questionBank.filter((item) => {
+        if (state.customQuestionIds && !state.customQuestionIds.includes(item.id)) return false;
         if (state.onlyBookmarked && !state.bookmarks.includes(item.id)) return false;
         if (subj !== "ALL" && item.subject !== subj) return false;
         if (diff !== "ALL" && item.difficulty !== diff) return false;
@@ -3455,12 +3611,22 @@
 
     function startMockClock() {
       if (mockInterval) clearInterval(mockInterval);
+      if (state.mockSubmitted) return;
+      if (!state.mockDeadline) {
+        state.mockDeadline = Date.now() + state.mockSecondsLeft * 1000;
+        saveState();
+      }
+      state.mockSecondsLeft = Math.max(0, Math.ceil((state.mockDeadline - Date.now()) / 1000));
+      if (state.mockSecondsLeft <= 0) {
+        submitMockTest();
+        return;
+      }
       mockInterval = setInterval(() => {
-        if (state.mockSecondsLeft > 0) {
-          state.mockSecondsLeft -= 1;
-          const el = document.getElementById("mockTimerDisplay");
-          if (el) el.textContent = `⏱️ ${formatTimer(state.mockSecondsLeft)}`;
-        }
+        state.mockSecondsLeft = Math.max(0, Math.ceil((state.mockDeadline - Date.now()) / 1000));
+        const el = document.getElementById("mockTimerDisplay");
+        if (el) el.textContent = `⏱️ ${formatTimer(state.mockSecondsLeft)}`;
+        if (state.mockSecondsLeft === 0) submitMockTest();
+        else if (state.mockSecondsLeft % 30 === 0) saveState();
       }, 1000);
     }
 
@@ -3470,6 +3636,7 @@
 
       const qList = CURRICULUM_DATA.mockQuestions;
       const curr = qList[state.mockIndex] || qList[0];
+      state.mockIndex = qList.indexOf(curr);
 
       document.getElementById("mockQSectionBadge").textContent = curr.section;
       document.getElementById("mockQMarksBadge").textContent = `${curr.marks} Mark${curr.marks > 1 ? "s" : ""}`;
@@ -3481,7 +3648,7 @@
         .map((opt, idx) => {
           const checked = selectedOpt === idx;
           return `
-            <button class="btn btn-outline mock-opt-btn" data-opt="${idx}" style="justify-content:flex-start; ${checked ? "border-color:var(--accent-blue); background:var(--accent-blue-soft);" : ""}">
+            <button class="btn btn-outline mock-opt-btn" data-opt="${idx}" ${state.mockSubmitted ? "disabled" : ""} style="justify-content:flex-start; ${checked ? "border-color:var(--accent-blue); background:var(--accent-blue-soft);" : ""}">
               <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
             </button>`;
         })
@@ -3515,13 +3682,13 @@
           renderMockTest();
         });
       });
+      if (state.mockSubmitted) renderMockResult();
     }
 
-    function submitMockTest() {
+    function renderMockResult() {
       const qList = CURRICULUM_DATA.mockQuestions;
       let earned = 0;
       let totalMarks = 0;
-      let correctCount = 0;
       const reviewRows = [];
 
       qList.forEach((item) => {
@@ -3530,7 +3697,6 @@
         const isRight = userAns === item.ans;
         if (isRight) {
           earned += item.marks;
-          correctCount += 1;
         } else {
           reviewRows.push(`
             <div class="step-item">
@@ -3543,12 +3709,6 @@
       // Scale 25-mark sample paper set proportionally or display exact set score + 80-mark projection
       const pct = Math.round((earned / totalMarks) * 100);
       const projected80 = Math.round((earned / totalMarks) * 80);
-
-      state.latestMock = { score: projected80, total: 80, pct };
-      state.attemptsCorrect += correctCount;
-      state.attemptsTotal += qList.length;
-      saveState();
-
       const resPanel = document.getElementById("mockResultPanel");
       resPanel.style.display = "block";
       resPanel.innerHTML = `
@@ -3558,7 +3718,25 @@
         </p>
         ${reviewRows.length ? `<h4 style="font-size:0.88rem; font-weight:700; margin-bottom:8px;">Mistake & Concept Review</h4>${reviewRows.join("")}` : `<p style="color:var(--accent-emerald);">Perfect score on all questions!</p>`}
       `;
-      showToast(`Mock submitted: ${projected80}/80 projected score`);
+      return { earned, totalMarks, projected80, pct };
+    }
+
+    function submitMockTest() {
+      if (state.mockSubmitted) {
+        showToast("This mock has already been submitted. Reset it to try again.");
+        return;
+      }
+
+      const result = renderMockResult();
+      const correctCount = CURRICULUM_DATA.mockQuestions.filter((item) => state.mockAnswers[item.id] === item.ans).length;
+      state.latestMock = { score: result.projected80, total: 80, pct: result.pct };
+      state.attemptsCorrect += correctCount;
+      state.attemptsTotal += CURRICULUM_DATA.mockQuestions.length;
+      state.mockSubmitted = true;
+      if (mockInterval) clearInterval(mockInterval);
+      saveState();
+      renderMockTest();
+      showToast(`Mock submitted: ${result.projected80}/80 projected score`);
     }
 
     /* ========================================================================
@@ -3620,8 +3798,8 @@
               </div>
               <button class="btn btn-sm btn-outline del-mistake-btn" data-mid="${m.id}">Resolve ✓</button>
             </div>
-            <div style="font-weight:700; font-size:0.88rem;">${m.topic}</div>
-            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">${m.note}</p>
+            <div style="font-weight:700; font-size:0.88rem;">${escapeHTML(m.topic)}</div>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-top:4px;">${escapeHTML(m.note)}</p>
           </div>`
         )
         .join("");
@@ -3733,22 +3911,40 @@
     /* ========================================================================
        STUDY PLANNER & PROFILE
        ======================================================================== */
+    function updateStudySessionClock() {
+      if (!state.sessionStartedAt) return;
+      sessionSeconds = Math.max(0, Math.floor((Date.now() - new Date(state.sessionStartedAt).getTime()) / 1000));
+      const clock = document.getElementById("plannerSessionClock");
+      if (clock) clock.textContent = `⏱️ Session: ${formatTimer(sessionSeconds)}`;
+    }
+
+    function startStudySessionClock() {
+      if (sessionInterval) clearInterval(sessionInterval);
+      if (!state.sessionStartedAt) return;
+      updateStudySessionClock();
+      sessionInterval = setInterval(updateStudySessionClock, 1000);
+    }
+
     function renderPlanner() {
       const listEl = document.getElementById("plannerTasksList");
       document.getElementById("weeklyHoursSummary").textContent = `${state.studyHoursWeek.toFixed(1)} Hours Logged`;
+      if (state.sessionStartedAt) {
+        sessionSeconds = Math.max(0, Math.floor((Date.now() - new Date(state.sessionStartedAt).getTime()) / 1000));
+      }
+      document.getElementById("plannerSessionClock").textContent = `⏱️ Session: ${formatTimer(sessionSeconds)}`;
 
-      listEl.innerHTML = state.tasks
+      listEl.innerHTML = state.tasks.length ? state.tasks
         .map(
           (t) => `
           <div class="card-elevated" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
               <input type="checkbox" class="task-toggle-cb" data-tid="${t.id}" ${t.done ? "checked" : ""} />
-              <span style="font-size:0.86rem; ${t.done ? "text-decoration:line-through; color:var(--text-muted);" : "font-weight:600;"}">${t.text}</span>
+              <span style="font-size:0.86rem; ${t.done ? "text-decoration:line-through; color:var(--text-muted);" : "font-weight:600;"}">${escapeHTML(t.text)}</span>
             </label>
             <span class="badge ${t.subject === "Mathematics" ? "badge-blue" : "badge-emerald"}">${t.subject}</span>
           </div>`
         )
-        .join("");
+        .join("") : `<div class="card-elevated" style="font-size:0.84rem; color:var(--text-secondary);">No study tasks yet. Add one above to get started.</div>`;
 
       listEl.querySelectorAll(".task-toggle-cb").forEach((cb) => {
         cb.addEventListener("change", () => {
@@ -3768,10 +3964,14 @@
       document.getElementById("profileTargetInput").value = state.profile.targetScore;
       document.getElementById("sidebarStudentName").textContent = state.profile.name;
 
-      const signedIn = Boolean(state.profile.email);
-      document.getElementById("authAccountLabel").textContent = signedIn ? `${state.profile.name} (Google Connected)` : "Guest / Local Session";
-      document.getElementById("authEmailLabel").textContent = signedIn ? state.profile.email : "Connect Google or update username & profile picture below";
-      document.getElementById("sidebarSyncStatus").textContent = signedIn ? "Google Account Linked" : "Local Session • Sync Ready";
+      const signedIn = Boolean(window.primeEDAuthenticated);
+      document.getElementById("authAccountLabel").textContent = signedIn ? `${state.profile.name} (Google Connected)` : state.profile.name;
+      document.getElementById("authEmailLabel").textContent = signedIn
+        ? state.profile.email
+        : window.primeEDFirebaseError
+          ? "Firebase setup error. Check the browser console."
+          : "Local database active • Google cloud sync is optional";
+      document.getElementById("sidebarSyncStatus").textContent = signedIn ? "Google cloud sync connected" : "Local database • Sync off";
       document.getElementById("firebaseSignOutBtn").style.display = signedIn ? "inline-flex" : "none";
 
       const initials = state.profile.name
@@ -3783,8 +3983,14 @@
 
       const applyAvatarEl = (el) => {
         if (!el) return;
+        el.replaceChildren();
         if (state.profile.photoURL) {
-          el.innerHTML = `<img src="${state.profile.photoURL}" alt="${state.profile.name}" style="width:100%; height:100%; object-fit:cover;" onerror="this.parentElement.textContent='${initials}'" />`;
+          const image = document.createElement("img");
+          image.src = state.profile.photoURL;
+          image.alt = state.profile.name;
+          image.style.cssText = "width:100%; height:100%; object-fit:cover;";
+          image.addEventListener("error", () => { el.textContent = initials; }, { once: true });
+          el.appendChild(image);
         } else {
           el.textContent = initials;
         }
@@ -3838,12 +4044,16 @@
       // Daily mission
       const markMissionDone = () => {
         if (!state.missionCompletedToday) {
+          const today = getLocalDateKey();
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          const yesterdayKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, "0")}-${String(yesterday.getDate()).padStart(2, "0")}`;
+          state.streakDays = state.missionDate === yesterdayKey ? state.streakDays + 1 : 1;
           state.missionCompletedToday = true;
-          state.streakDays += 1;
-          state.studyHoursWeek += 0.5;
+          state.missionDate = today;
           saveState();
           renderDashboard();
-          showToast("Daily Centum Mission completed! +0.5h & streak updated.");
+          showToast("Daily PrimeED mission completed! Your study streak is updated.");
         } else {
           showToast("Daily mission is already completed for today.");
         }
@@ -3928,8 +4138,22 @@
         document.getElementById("qbDifficultyFilter").value = "ALL";
         document.getElementById("qbSourceFilter").value = "ALL";
         state.onlyBookmarked = false;
+        if (state.customQuestionIds) {
+          state.customQuestionIds = null;
+          saveState();
+          renderQuestionBank();
+          showToast("Showing the full question bank");
+          return;
+        }
+        const questions = [...CURRICULUM_DATA.questionBank];
+        for (let i = questions.length - 1; i > 0; i -= 1) {
+          const randomIndex = Math.floor(Math.random() * (i + 1));
+          [questions[i], questions[randomIndex]] = [questions[randomIndex], questions[i]];
+        }
+        state.customQuestionIds = questions.slice(0, 5).map((question) => question.id);
+        saveState();
         renderQuestionBank();
-        showToast("Loaded curated multi-mark CBSE practice set");
+        showToast(`Built a ${state.customQuestionIds.length}-question practice drill`);
       });
 
       // Mock test controls
@@ -3965,6 +4189,8 @@
         state.mockAnswers = {};
         state.mockReviewed = {};
         state.mockSecondsLeft = 180 * 60;
+        state.mockDeadline = null;
+        state.mockSubmitted = false;
         document.getElementById("mockResultPanel").style.display = "none";
         saveState();
         renderMockTest();
@@ -4026,7 +4252,10 @@
       // Planner tasks & session timer
       document.getElementById("addTaskBtn").addEventListener("click", () => {
         const text = document.getElementById("newTaskInput").value.trim();
-        if (!text) return;
+        if (!text) {
+          showToast("Enter a study task before adding it.");
+          return;
+        }
         state.tasks.unshift({
           id: `t-${Date.now()}`,
           text,
@@ -4035,10 +4264,50 @@
         });
         document.getElementById("newTaskInput").value = "";
         saveState();
+        renderPlanner();
+        renderDashboard();
+      });
+
+      document.getElementById("startSessionBtn").addEventListener("click", () => {
+        if (state.sessionStartedAt) {
+          showToast("A study session is already running.");
+          return;
+        }
+        state.sessionStartedAt = new Date().toISOString();
+        sessionSeconds = 0;
+        saveState();
+        startStudySessionClock();
+        renderPlanner();
+        showToast("Study session started.");
+      });
+
+      document.getElementById("pauseSessionBtn").addEventListener("click", () => {
+        if (!state.sessionStartedAt) {
+          showToast("Start a study session before pausing it.");
+          return;
+        }
+        sessionSeconds = Math.max(0, Math.floor((Date.now() - new Date(state.sessionStartedAt).getTime()) / 1000));
+        if (sessionSeconds === 0) {
+          showToast("Study for at least one second before logging a session.");
+          return;
+        }
+        state.studyHoursWeek += sessionSeconds / 3600;
+        state.sessionStartedAt = null;
+        sessionSeconds = 0;
+        if (sessionInterval) clearInterval(sessionInterval);
+        sessionInterval = null;
+        saveState();
+        renderPlanner();
+        renderDashboard();
+        showToast("Study session logged using its actual duration.");
+      });
+
       // Profile save & Google Auth
       document.getElementById("googleLoginBtn").addEventListener("click", () => {
         if (typeof window.centumGoogleSignIn === "function") {
           window.centumGoogleSignIn();
+        } else {
+          showToast("Google sign-in is unavailable. Check your internet connection and Firebase setup.");
         }
       });
 
@@ -4063,14 +4332,21 @@
         const name = document.getElementById("profileNameInput").value.trim() || "CBSE Scholar";
         const photoURL = document.getElementById("profilePhotoUrlInput").value.trim();
         const target = Math.min(500, Math.max(300, parseInt(document.getElementById("profileTargetInput").value, 10) || 495));
+        if (photoURL) {
+          try {
+            const photo = new URL(photoURL);
+            if (!["http:", "https:"].includes(photo.protocol)) throw new Error("Unsupported profile image URL");
+          } catch (err) {
+            showToast("Enter a valid http:// or https:// profile image URL.");
+            return;
+          }
+        }
         state.profile.name = name;
         state.profile.photoURL = photoURL;
         state.profile.targetScore = target;
         saveState();
         renderProfile();
-        if (typeof window.centumSyncProfileToCloud === "function") {
-          window.centumSyncProfileToCloud();
-        }
+        renderDashboard();
         showToast("Username & profile updated");
       });
 
@@ -4081,11 +4357,20 @@
     }
 
     // Boot application
-    document.addEventListener("DOMContentLoaded", () => {
-      applyTheme(state.theme);
-      renderProfile();
-      bindEvents();
-      switchView(state.activeView || "dashboard");
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        await restoreState();
+        applyTheme(state.theme);
+        renderProfile();
+        bindEvents();
+        switchView(state.activeView || "dashboard");
+        if (state.sessionStartedAt) startStudySessionClock();
+      } catch (err) {
+        console.error("PrimeED startup failed:", err);
+        showToast("PrimeED could not load saved data. Refresh the page to try again.");
+      } finally {
+        resolvePrimeEDReady();
+      }
     });
   </script>
 </body>
