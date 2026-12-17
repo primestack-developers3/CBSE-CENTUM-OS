@@ -1320,6 +1320,34 @@
             </div>
           </div>
 
+          <div class="card" style="margin-bottom:22px;">
+            <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">📘 Important Quadratic Equation Rules</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">
+              For <code>ax² + bx + c = 0</code>, <code>a ≠ 0</code>. Let the roots be α and β.
+            </p>
+            <div class="grid-2" style="gap:12px;">
+              <div class="formula-box" style="font-family:var(--font-sans); margin:0;">
+                <strong>Discriminant and roots</strong>
+                <ul style="padding-left:18px; margin-top:6px;">
+                  <li><code>D = b² − 4ac</code>; <code>D &gt; 0</code>: two distinct real roots; <code>D = 0</code>: equal real roots; <code>D &lt; 0</code>: no real roots.</li>
+                  <li>Quadratic formula: <code>x = (−b ± √D) / (2a)</code>.</li>
+                  <li>For the graph, <code>a &gt; 0</code> opens upward and <code>a &lt; 0</code> opens downward; roots are the x-intercepts.</li>
+                </ul>
+              </div>
+              <div class="formula-box" style="font-family:var(--font-sans); margin:0;">
+                <strong>Sum, product, and root signs</strong>
+                <ul style="padding-left:18px; margin-top:6px;">
+                  <li><code>α + β = −b/a</code>; <code>αβ = c/a</code>.</li>
+                  <li>For real roots, <code>αβ &lt; 0</code> means opposite signs. If <code>αβ &gt; 0</code>, they have the same sign: positive sum means both positive; negative sum means both negative.</li>
+                  <li><code>αβ = 0</code> means at least one root is zero.</li>
+                  <li>If <code>a &gt; 0</code> and <code>c &gt; 0</code>, roots are same-sign only when real (<code>D ≥ 0</code>): <code>b &lt; 0</code> gives both positive; <code>b &gt; 0</code> gives both negative. If all <code>a,b,c &gt; 0</code>, any real roots are both negative.</li>
+                  <li>Examples: <code>x² + 3x + 2 = 0</code> has roots <code>−1, −2</code>; <code>x² − 3x + 2 = 0</code> has roots <code>1, 2</code>.</li>
+                  <li>For integer coefficients, a perfect-square <code>D</code> gives rational roots; a positive non-square <code>D</code> gives irrational roots.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
           <!-- Mathematics Chapters List -->
           <div id="mathsChaptersGrid" class="grid-3"></div>
         </section>
@@ -1967,11 +1995,15 @@
           title: "Quadratic Equations",
           summary: "Standard form ax² + bx + c = 0, factorisation, quadratic formula, and nature of roots via discriminant D = b² - 4ac.",
           notes: [
-            "D > 0: two distinct real roots; D = 0: two equal real roots; D < 0: no real roots."
+            "D > 0: two distinct real roots; D = 0: two equal real roots; D < 0: no real roots.",
+            "For real roots α and β, α + β = -b/a and αβ = c/a. Opposite signs occur when c/a < 0; if c/a > 0, their common sign is determined by -b/a.",
+            "The parabola opens upward when a > 0 and downward when a < 0; its axis of symmetry is x = -b/(2a)."
           ],
           formulas: [
             "Discriminant D = b² - 4ac",
-            "Quadratic Formula: x = [-b ± √(b² - 4ac)] / (2a)"
+            "Quadratic Formula: x = [-b ± √(b² - 4ac)] / (2a)",
+            "Sum and product of roots: α + β = -b/a; αβ = c/a",
+            "Axis of symmetry: x = -b/(2a)"
           ],
           examples: [
             {
