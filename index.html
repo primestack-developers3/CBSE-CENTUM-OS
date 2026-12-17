@@ -776,6 +776,154 @@
       animation: fadeIn 0.2s ease;
     }
 
+    .graph-card {
+      min-width: 0;
+    }
+
+    .graph-heading,
+    .graph-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .graph-heading {
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .graph-actions {
+      flex-wrap: wrap;
+    }
+
+    .graph-scale-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .graph-scale-control select {
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      font-size: 0.78rem;
+    }
+
+    .graph-coefficients {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .graph-evaluate-control {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .graph-evaluate-control input {
+      width: 90px;
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+    }
+
+    .graph-evaluate-control output {
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .math-graph-canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+    }
+
+    .linear-equation-controls {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .linear-equation-row {
+      display: grid;
+      grid-template-columns: 76px repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 8px;
+    }
+
+    .linear-equation-row strong {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    .linear-equation-row label {
+      min-width: 0;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .linear-equation-row output {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .linear-equation-row input {
+      display: block;
+      width: 100%;
+    }
+
+    .graph-card:fullscreen {
+      overflow: auto;
+      padding: 24px;
+      background: var(--bg-surface);
+    }
+
+    .graph-card:fullscreen .math-graph-canvas {
+      height: min(58vh, 680px);
+    }
+
+    @media (max-width: 520px) {
+      .graph-heading {
+        align-items: flex-start;
+      }
+
+      .graph-actions {
+        justify-content: flex-start;
+      }
+
+      .linear-equation-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .linear-equation-row strong {
+        grid-column: 1 / -1;
+      }
+
+      .math-graph-canvas {
+        height: 250px;
+      }
+
+      .graph-card:fullscreen {
+        padding: 14px;
+      }
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
@@ -1065,28 +1213,93 @@
           </div>
 
           <!-- Interactive Maths Labs (Formula Quick Check + Graph/Geometry Visualiser) -->
-          <div class="grid-2" style="margin-bottom:22px;">
-            <div class="card">
-              <h3 style="font-size:1rem; font-weight:700; margin-bottom:6px;">📈 Interactive Quadratic & Linear Graph Lab</h3>
+          <div class="grid-2 math-graph-grid" style="margin-bottom:22px;">
+            <div class="card graph-card" id="quadraticGraphCard">
+              <div class="graph-heading">
+                <h3 style="font-size:1rem; font-weight:700;">📈 Quadratic Graph</h3>
+                <div class="graph-actions">
+                  <label class="graph-scale-control">Scale
+                    <select id="quadraticGraphScale" aria-label="Quadratic graph horizontal scale">
+                      <option value="5">±5</option>
+                      <option value="10" selected>±10</option>
+                      <option value="20">±20</option>
+                      <option value="50">±50</option>
+                      <option value="100">±100</option>
+                    </select>
+                  </label>
+                  <button class="btn btn-sm btn-outline graph-fullscreen-btn" type="button" data-fullscreen-target="quadraticGraphCard">Full view</button>
+                </div>
+              </div>
               <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
-                Explore <code>y = ax² + bx + c</code> for Class 10 Polynomials & Quadratic Equations.
+                Explore <code>y = ax² + bx + c</code>. Adjust each coefficient from −100 to 100 and choose the horizontal scale.
               </p>
-              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px;">
+              <div class="graph-coefficients">
                 <div>
                   <label style="font-size:0.75rem; font-weight:600;">a: <span id="valA">1</span></label>
-                  <input type="range" id="sliderA" min="-3" max="3" step="0.5" value="1" style="width:100%;" />
+                  <input type="range" id="sliderA" min="-100" max="100" step="1" value="1" style="width:100%;" />
                 </div>
                 <div>
                   <label style="font-size:0.75rem; font-weight:600;">b: <span id="valB">-2</span></label>
-                  <input type="range" id="sliderB" min="-6" max="6" step="1" value="-2" style="width:100%;" />
+                  <input type="range" id="sliderB" min="-100" max="100" step="1" value="-2" style="width:100%;" />
                 </div>
                 <div>
                   <label style="font-size:0.75rem; font-weight:600;">c: <span id="valC">-3</span></label>
-                  <input type="range" id="sliderC" min="-6" max="6" step="1" value="-3" style="width:100%;" />
+                  <input type="range" id="sliderC" min="-100" max="100" step="1" value="-3" style="width:100%;" />
                 </div>
               </div>
-              <canvas id="mathsGraphCanvas" style="width:100%; height:190px; border-radius:var(--radius-md); background:var(--bg-elevated); border:1px solid var(--border-subtle);"></canvas>
+              <canvas id="mathsGraphCanvas" class="math-graph-canvas" role="img" aria-label="Graph of the selected quadratic equation"></canvas>
+              <div class="graph-evaluate-control">
+                <span>Evaluate at:</span>
+                <label for="quadraticEvalX1">x₁</label>
+                <input type="number" id="quadraticEvalX1" min="-100" max="100" step="any" value="2" />
+                <label for="quadraticEvalX2">x₂</label>
+                <input type="number" id="quadraticEvalX2" min="-100" max="100" step="any" value="3" />
+                <output id="quadraticEvalOutput" aria-live="polite"></output>
+              </div>
               <div id="graphDiscriminantInfo" style="margin-top:8px; font-size:0.8rem; color:var(--accent-emerald); font-weight:600;"></div>
+            </div>
+
+            <div class="card graph-card" id="linearGraphCard">
+              <div class="graph-heading">
+                <h3 style="font-size:1rem; font-weight:700;">📉 Pair of Linear Equations</h3>
+                <div class="graph-actions">
+                  <label class="graph-scale-control">Scale
+                    <select id="linearGraphScale" aria-label="Linear graph horizontal scale">
+                      <option value="5">±5</option>
+                      <option value="10" selected>±10</option>
+                      <option value="20">±20</option>
+                      <option value="50">±50</option>
+                      <option value="100">±100</option>
+                    </select>
+                  </label>
+                  <button class="btn btn-sm btn-outline graph-fullscreen-btn" type="button" data-fullscreen-target="linearGraphCard">Full view</button>
+                </div>
+              </div>
+              <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:12px;">
+                Graph <code>ax + by = c</code> for both equations. Coefficients range from −100 to 100.
+              </p>
+              <div class="linear-equation-controls">
+                <div class="linear-equation-row">
+                  <strong>Equation 1</strong>
+                  <label>a₁ <output id="linearA1Value">2</output><input type="range" id="linearA1" min="-100" max="100" step="1" value="2" aria-label="Equation 1 coefficient a" /></label>
+                  <label>b₁ <output id="linearB1Value">1</output><input type="range" id="linearB1" min="-100" max="100" step="1" value="1" aria-label="Equation 1 coefficient b" /></label>
+                  <label>c₁ <output id="linearC1Value">5</output><input type="range" id="linearC1" min="-100" max="100" step="1" value="5" aria-label="Equation 1 constant c" /></label>
+                </div>
+                <div class="linear-equation-row">
+                  <strong>Equation 2</strong>
+                  <label>a₂ <output id="linearA2Value">1</output><input type="range" id="linearA2" min="-100" max="100" step="1" value="1" aria-label="Equation 2 coefficient a" /></label>
+                  <label>b₂ <output id="linearB2Value">-1</output><input type="range" id="linearB2" min="-100" max="100" step="1" value="-1" aria-label="Equation 2 coefficient b" /></label>
+                  <label>c₂ <output id="linearC2Value">1</output><input type="range" id="linearC2" min="-100" max="100" step="1" value="1" aria-label="Equation 2 constant c" /></label>
+                </div>
+              </div>
+              <canvas id="linearGraphCanvas" class="math-graph-canvas" role="img" aria-label="Graph of the selected pair of linear equations"></canvas>
+              <div class="graph-evaluate-control">
+                <label for="linearEvalX">Find both y-values at x =</label>
+                <input type="number" id="linearEvalX" min="-100" max="100" step="any" value="2" />
+                <output id="linearEvalOutput" aria-live="polite"></output>
+              </div>
+              <div id="linearGraphInfo" style="margin-top:8px; font-size:0.8rem; color:var(--accent-emerald); font-weight:600;" aria-live="polite"></div>
+              <output id="linearSolutionOutput" class="graph-evaluate-control" aria-live="polite"></output>
             </div>
 
             <div class="card">
@@ -3084,7 +3297,7 @@
       if (viewName === "dashboard") renderDashboard();
       if (viewName === "mathematics") {
         renderMathematicsSyllabus();
-        drawQuadraticGraph();
+        drawMathGraphs();
         renderTrigLab();
       }
       if (viewName === "social-science") {
@@ -3108,7 +3321,7 @@
       document.documentElement.setAttribute("data-theme", state.theme);
       document.getElementById("themeIcon").textContent = state.theme === "dark" ? "☀️" : "🌙";
       saveState();
-      if (state.activeView === "mathematics") drawQuadraticGraph();
+      if (state.activeView === "mathematics") drawMathGraphs();
       if (state.activeView === "analytics") renderAnalytics();
     }
 
@@ -3252,73 +3465,314 @@
         .join("");
     }
 
+    function graphTickStep(range) {
+      const rawStep = range / 5;
+      const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+      const normalized = rawStep / magnitude;
+      const nice = normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 5 ? 5 : 10;
+      return nice * magnitude;
+    }
+
+    function drawCoordinatePlane(canvas, xRange, yMin, yMax, drawSeries) {
+      const width = Math.floor(canvas.clientWidth);
+      const height = Math.floor(canvas.clientHeight);
+      if (!width || !height) return null;
+
+      const dpr = window.devicePixelRatio || 1;
+      const pixelWidth = Math.round(width * dpr);
+      const pixelHeight = Math.round(height * dpr);
+      if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+      if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const isLight = state.theme === "light";
+      const left = 48;
+      const right = width - 12;
+      const top = 14;
+      const bottom = height - 28;
+      const yPadding = Math.max(1, (yMax - yMin) * 0.08);
+      yMin -= yPadding;
+      yMax += yPadding;
+
+      const mapX = (x) => left + ((x + xRange) / (2 * xRange)) * (right - left);
+      const mapY = (y) => bottom - ((y - yMin) / (yMax - yMin)) * (bottom - top);
+      const formatTick = (value) => Number(value.toPrecision(4)).toString();
+
+      ctx.fillStyle = isLight ? "#f8fafc" : "#131c34";
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = "10px Inter, sans-serif";
+      ctx.textBaseline = "middle";
+
+      const xStep = graphTickStep(xRange);
+      const yStep = graphTickStep(yMax - yMin);
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.09)" : "rgba(148,163,184,0.11)";
+      ctx.lineWidth = 1;
+
+      for (let x = Math.ceil(-xRange / xStep) * xStep; x <= xRange; x += xStep) {
+        const px = mapX(x);
+        ctx.beginPath();
+        ctx.moveTo(px, top);
+        ctx.lineTo(px, bottom);
+        ctx.stroke();
+        if (Math.abs(x) > xStep * 0.01) {
+          ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+          ctx.textAlign = "center";
+          ctx.fillText(formatTick(x), px, bottom + 14);
+        }
+      }
+
+      for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax; y += yStep) {
+        const py = mapY(y);
+        ctx.beginPath();
+        ctx.moveTo(left, py);
+        ctx.lineTo(right, py);
+        ctx.stroke();
+        if (Math.abs(y) > yStep * 0.01) {
+          ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+          ctx.textAlign = "right";
+          ctx.fillText(formatTick(y), left - 6, py);
+        }
+      }
+
+      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.38)" : "rgba(203,213,225,0.48)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      if (yMin <= 0 && yMax >= 0) {
+        ctx.moveTo(left, mapY(0));
+        ctx.lineTo(right, mapY(0));
+      }
+      ctx.moveTo(mapX(0), top);
+      ctx.lineTo(mapX(0), bottom);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, top, right - left, bottom - top);
+      ctx.clip();
+      drawSeries(ctx, mapX, mapY, left, right, top, bottom);
+      ctx.restore();
+
+      ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
+      ctx.textAlign = "right";
+      ctx.fillText("x", right, top - 5);
+      return { xRange, yMin, yMax };
+    }
+
+    function formatGraphValue(value) {
+      return Number(value.toFixed(4)).toString();
+    }
+
+    function updateQuadraticReadout() {
+      const x1 = document.getElementById("quadraticEvalX1").valueAsNumber;
+      const x2 = document.getElementById("quadraticEvalX2").valueAsNumber;
+      const output = document.getElementById("quadraticEvalOutput");
+      if (!Number.isFinite(x1) || !Number.isFinite(x2)) {
+        output.textContent = "Enter valid values for x₁ and x₂.";
+        return;
+      }
+
+      const a = Number(document.getElementById("sliderA").value);
+      const b = Number(document.getElementById("sliderB").value);
+      const c = Number(document.getElementById("sliderC").value);
+      const getY = (x) => a * x * x + b * x + c;
+      output.textContent = `y₁ (x₁ = ${formatGraphValue(x1)}) = ${formatGraphValue(getY(x1))}; y₂ (x₂ = ${formatGraphValue(x2)}) = ${formatGraphValue(getY(x2))}`;
+    }
+
     function drawQuadraticGraph() {
       const canvas = document.getElementById("mathsGraphCanvas");
       if (!canvas) return;
-      const rect = canvas.getBoundingClientRect();
-      const dpr = window.devicePixelRatio || 1;
-      const width = Math.max(260, rect.width || 420);
-      const height = 190;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
 
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-
-      const a = parseFloat(document.getElementById("sliderA").value);
-      const b = parseFloat(document.getElementById("sliderB").value);
-      const c = parseFloat(document.getElementById("sliderC").value);
-
+      const a = Number(document.getElementById("sliderA").value);
+      const b = Number(document.getElementById("sliderB").value);
+      const c = Number(document.getElementById("sliderC").value);
+      const xRange = Number(document.getElementById("quadraticGraphScale").value);
       document.getElementById("valA").textContent = a;
       document.getElementById("valB").textContent = b;
       document.getElementById("valC").textContent = c;
 
-      const isLight = state.theme === "light";
-      ctx.fillStyle = isLight ? "#f8fafc" : "#131c34";
-      ctx.fillRect(0, 0, width, height);
-
-      const cx = width / 2;
-      const cy = height / 2;
-      const scale = 16;
-
-      // Axes
-      ctx.strokeStyle = isLight ? "rgba(15,23,42,0.22)" : "rgba(148,163,184,0.25)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, cy);
-      ctx.lineTo(width, cy);
-      ctx.moveTo(cx, 0);
-      ctx.lineTo(cx, height);
-      ctx.stroke();
-
-      // Parabola y = ax^2 + bx + c
-      ctx.strokeStyle = "#3b82f6";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      let started = false;
-      for (let px = 0; px <= width; px += 2) {
-        const x = (px - cx) / scale;
+      let yMin = 0;
+      let yMax = 0;
+      for (let i = 0; i <= 500; i += 1) {
+        const x = -xRange + (2 * xRange * i) / 500;
         const y = a * x * x + b * x + c;
-        const py = cy - y * scale;
-        if (!started) {
-          ctx.moveTo(px, py);
-          started = true;
-        } else {
-          ctx.lineTo(px, py);
-        }
+        yMin = Math.min(yMin, y);
+        yMax = Math.max(yMax, y);
       }
-      ctx.stroke();
+
+      drawCoordinatePlane(canvas, xRange, yMin, yMax, (ctx, mapX, mapY, left, right) => {
+        ctx.strokeStyle = "#3b82f6";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        const samples = Math.max(300, Math.ceil(right - left));
+        for (let i = 0; i <= samples; i += 1) {
+          const x = -xRange + (2 * xRange * i) / samples;
+          const y = a * x * x + b * x + c;
+          if (i === 0) ctx.moveTo(mapX(x), mapY(y));
+          else ctx.lineTo(mapX(x), mapY(y));
+        }
+        ctx.stroke();
+      });
 
       const disc = b * b - 4 * a * c;
       const nature =
         a === 0
           ? "Linear function (a = 0)"
           : disc > 0
-          ? `D = ${disc.toFixed(1)} > 0 → Two distinct real zeroes`
+          ? `D = ${disc} > 0 → Two distinct real zeroes`
           : disc === 0
-          ? `D = 0 → Two equal real zeroes`
-          : `D = ${disc.toFixed(1)} < 0 → No real zeroes`;
-      document.getElementById("graphDiscriminantInfo").textContent = `y = ${a}x² ${b >= 0 ? "+" : ""}${b}x ${c >= 0 ? "+" : ""}${c}  |  ${nature}`;
+          ? "D = 0 → Two equal real zeroes"
+          : `D = ${disc} < 0 → No real zeroes`;
+      document.getElementById("graphDiscriminantInfo").textContent =
+        `y = ${a}x² ${b >= 0 ? "+" : ""}${b}x ${c >= 0 ? "+" : ""}${c}  |  ${nature}`;
+      updateQuadraticReadout();
+    }
+
+    function getLinearGraphEquations() {
+      return [
+        {
+          a: Number(document.getElementById("linearA1").value),
+          b: Number(document.getElementById("linearB1").value),
+          c: Number(document.getElementById("linearC1").value),
+          color: "#3b82f6"
+        },
+        {
+          a: Number(document.getElementById("linearA2").value),
+          b: Number(document.getElementById("linearB2").value),
+          c: Number(document.getElementById("linearC2").value),
+          color: "#f43f5e"
+        }
+      ];
+    }
+
+    function updateLinearGraphReadout(equations) {
+      const x = document.getElementById("linearEvalX").valueAsNumber;
+      const output = document.getElementById("linearEvalOutput");
+      if (!Number.isFinite(x)) {
+        output.textContent = "Enter a valid x-value.";
+        return;
+      }
+
+      const lines = equations || getLinearGraphEquations();
+      const getYAtX = ({ a, b, c }) => {
+        if (a === 0 && b === 0) return c === 0 ? "any y (identity)" : "no point";
+        if (b === 0) {
+          const verticalX = c / a;
+          const tolerance = 1e-8 * Math.max(1, Math.abs(x), Math.abs(verticalX));
+          return Math.abs(x - verticalX) <= tolerance
+            ? `any y (vertical line x = ${formatGraphValue(verticalX)})`
+            : `no point (vertical line x = ${formatGraphValue(verticalX)})`;
+        }
+        return formatGraphValue((c - a * x) / b);
+      };
+      output.textContent = `At x = ${formatGraphValue(x)}: Eq 1 y = ${getYAtX(lines[0])}; Eq 2 y = ${getYAtX(lines[1])}`;
+    }
+
+    function drawLinearGraph() {
+      const canvas = document.getElementById("linearGraphCanvas");
+      if (!canvas) return;
+
+      const equations = getLinearGraphEquations();
+      const xRange = Number(document.getElementById("linearGraphScale").value);
+      const valueIds = ["linearA1Value", "linearB1Value", "linearC1Value", "linearA2Value", "linearB2Value", "linearC2Value"];
+      equations.forEach((equation, index) => {
+        document.getElementById(valueIds[index * 3]).textContent = equation.a;
+        document.getElementById(valueIds[index * 3 + 1]).textContent = equation.b;
+        document.getElementById(valueIds[index * 3 + 2]).textContent = equation.c;
+      });
+
+      let yMin = 0;
+      let yMax = 0;
+      equations.forEach(({ a, b, c }) => {
+        if (b !== 0) {
+          [-xRange, xRange].forEach((x) => {
+            const y = (c - a * x) / b;
+            yMin = Math.min(yMin, y);
+            yMax = Math.max(yMax, y);
+          });
+        }
+      });
+
+      const plane = drawCoordinatePlane(canvas, xRange, yMin, yMax, (ctx, mapX, mapY, left, right) => {
+        const samples = Math.max(300, Math.ceil(right - left));
+        equations.forEach(({ a, b, c, color }) => {
+          if (a === 0 && b === 0) return;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          if (b === 0) {
+            const x = c / a;
+            ctx.moveTo(mapX(x), 0);
+            ctx.lineTo(mapX(x), canvas.clientHeight);
+          } else {
+            for (let i = 0; i <= samples; i += 1) {
+              const x = -xRange + (2 * xRange * i) / samples;
+              const y = (c - a * x) / b;
+              if (i === 0) ctx.moveTo(mapX(x), mapY(y));
+              else ctx.lineTo(mapX(x), mapY(y));
+            }
+          }
+          ctx.stroke();
+        });
+      });
+      if (!plane) return;
+
+      const [first, second] = equations;
+      const equationText = (equation) => `${equation.a}x ${equation.b < 0 ? "−" : "+"} ${Math.abs(equation.b)}y = ${equation.c}`;
+      const info = [`${equationText(first)} (blue)`, `${equationText(second)} (red)`];
+      const firstIsLine = first.a !== 0 || first.b !== 0;
+      const secondIsLine = second.a !== 0 || second.b !== 0;
+      let solutionText;
+      if (!firstIsLine || !secondIsLine) {
+        if ((!firstIsLine && first.c !== 0) || (!secondIsLine && second.c !== 0)) {
+          info.push("No solution: an equation reduces to 0 = a non-zero constant.");
+          solutionText = "No solution (one equation is inconsistent).";
+        } else if (!firstIsLine && !secondIsLine) {
+          info.push("Both equations reduce to 0 = 0 — infinitely many solutions.");
+          solutionText = "Infinitely many solutions; there is no unique (x, y) pair.";
+        } else {
+          info.push("One equation reduces to 0 = 0 — infinitely many solutions on the other line.");
+          solutionText = "Infinitely many points on the other line; there is no unique (x, y) pair.";
+        }
+      } else {
+        const determinant = first.a * second.b - second.a * first.b;
+        if (determinant !== 0) {
+          const x = (first.c * second.b - second.c * first.b) / determinant;
+          const y = (first.a * second.c - second.a * first.c) / determinant;
+          const isVisible = x >= -plane.xRange && x <= plane.xRange && y >= plane.yMin && y <= plane.yMax;
+          info.push(`Intersection: (${Number(x.toFixed(3))}, ${Number(y.toFixed(3))})${isVisible ? "" : " — outside the current view"}`);
+          solutionText = `Solution: x = ${formatGraphValue(x)}, y = ${formatGraphValue(y)}`;
+          if (isVisible) {
+            const ctx = canvas.getContext("2d");
+            const dpr = window.devicePixelRatio || 1;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const left = 48;
+            const right = canvas.clientWidth - 12;
+            const top = 14;
+            const bottom = canvas.clientHeight - 28;
+            const mapX = (pointX) => left + ((pointX + plane.xRange) / (2 * plane.xRange)) * (right - left);
+            const mapY = (pointY) => bottom - ((pointY - plane.yMin) / (plane.yMax - plane.yMin)) * (bottom - top);
+            ctx.fillStyle = "#f59e0b";
+            ctx.beginPath();
+            ctx.arc(mapX(x), mapY(y), 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else if (first.a * second.c === second.a * first.c && first.b * second.c === second.b * first.c) {
+          info.push("The lines coincide — infinitely many solutions.");
+          solutionText = "Infinitely many solutions; there is no unique (x, y) pair.";
+        } else {
+          info.push("The lines are parallel — no solution.");
+          solutionText = "No solution (the lines are parallel).";
+        }
+      }
+      document.getElementById("linearGraphInfo").textContent = info.join("  |  ");
+      document.getElementById("linearSolutionOutput").textContent = solutionText;
+      updateLinearGraphReadout(equations);
+    }
+
+    function drawMathGraphs() {
+      drawQuadraticGraph();
+      drawLinearGraph();
     }
 
     function renderTrigLab() {
@@ -4065,6 +4519,37 @@
       ["sliderA", "sliderB", "sliderC"].forEach((id) => {
         document.getElementById(id).addEventListener("input", drawQuadraticGraph);
       });
+      ["quadraticEvalX1", "quadraticEvalX2"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateQuadraticReadout);
+      });
+      document.getElementById("linearEvalX").addEventListener("input", () => updateLinearGraphReadout());
+      ["quadraticGraphScale", "linearGraphScale"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", drawMathGraphs);
+      });
+      ["linearA1", "linearB1", "linearC1", "linearA2", "linearB2", "linearC2"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", drawLinearGraph);
+      });
+      document.querySelectorAll(".graph-fullscreen-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          const target = document.getElementById(button.dataset.fullscreenTarget);
+          if (!target) return;
+          if (document.fullscreenElement === target) {
+            document.exitFullscreen().catch(() => showToast("Could not exit full view."));
+          } else if (target.requestFullscreen) {
+            target.requestFullscreen().catch(() => showToast("Could not open full view. Check browser fullscreen permissions."));
+          } else {
+            showToast("Full view is not supported by this browser.");
+          }
+        });
+      });
+      document.addEventListener("fullscreenchange", () => {
+        document.querySelectorAll(".graph-fullscreen-btn").forEach((button) => {
+          const isFullscreen = document.fullscreenElement && document.fullscreenElement.id === button.dataset.fullscreenTarget;
+          button.textContent = isFullscreen ? "Exit full view" : "Full view";
+          button.setAttribute("aria-pressed", isFullscreen ? "true" : "false");
+        });
+        if (state.activeView === "mathematics") drawMathGraphs();
+      });
       document.getElementById("trigAngleSlider").addEventListener("input", renderTrigLab);
       document.getElementById("quizTrigBtn").addEventListener("click", () => {
         state.attemptsCorrect += 1;
@@ -4351,7 +4836,7 @@
       });
 
       window.addEventListener("resize", () => {
-        if (state.activeView === "mathematics") drawQuadraticGraph();
+        if (state.activeView === "mathematics") drawMathGraphs();
         if (state.activeView === "analytics") renderAnalytics();
       });
     }
