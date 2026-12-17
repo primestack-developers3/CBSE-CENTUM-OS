@@ -1294,8 +1294,11 @@
               </div>
               <canvas id="linearGraphCanvas" class="math-graph-canvas" role="img" aria-label="Graph of the selected pair of linear equations"></canvas>
               <div class="graph-evaluate-control">
-                <label for="linearEvalX">Find both y-values at x =</label>
+                <span>Test point (x, y):</span>
+                <label for="linearEvalX">x</label>
                 <input type="number" id="linearEvalX" min="-100" max="100" step="any" value="2" />
+                <label for="linearEvalY">y</label>
+                <input type="number" id="linearEvalY" min="-100" max="100" step="any" value="1" />
                 <output id="linearEvalOutput" aria-live="polite"></output>
               </div>
               <div id="linearGraphInfo" style="margin-top:8px; font-size:0.8rem; color:var(--accent-emerald); font-weight:600;" aria-live="polite"></div>
@@ -3647,9 +3650,10 @@
 
     function updateLinearGraphReadout(equations) {
       const x = document.getElementById("linearEvalX").valueAsNumber;
+      const y = document.getElementById("linearEvalY").valueAsNumber;
       const output = document.getElementById("linearEvalOutput");
-      if (!Number.isFinite(x)) {
-        output.textContent = "Enter a valid x-value.";
+      if (!Number.isFinite(x) || !Number.isFinite(y)) {
+        output.textContent = "Enter valid x and y values.";
         return;
       }
 
@@ -3665,7 +3669,14 @@
         }
         return formatGraphValue((c - a * x) / b);
       };
-      output.textContent = `At x = ${formatGraphValue(x)}: Eq 1 y = ${getYAtX(lines[0])}; Eq 2 y = ${getYAtX(lines[1])}`;
+      const pointStatus = (equation) => {
+        const leftSide = equation.a * x + equation.b * y;
+        const tolerance = 1e-8 * Math.max(1, Math.abs(leftSide), Math.abs(equation.c));
+        return Math.abs(leftSide - equation.c) <= tolerance ? "on line" : "not on line";
+      };
+      output.textContent =
+        `At x = ${formatGraphValue(x)}: Eq 1 gives y = ${getYAtX(lines[0])}; Eq 2 gives y = ${getYAtX(lines[1])}. ` +
+        `Point (${formatGraphValue(x)}, ${formatGraphValue(y)}): Eq 1 ${pointStatus(lines[0])}; Eq 2 ${pointStatus(lines[1])}.`;
     }
 
     function drawLinearGraph() {
@@ -4522,7 +4533,9 @@
       ["quadraticEvalX1", "quadraticEvalX2"].forEach((id) => {
         document.getElementById(id).addEventListener("input", updateQuadraticReadout);
       });
-      document.getElementById("linearEvalX").addEventListener("input", () => updateLinearGraphReadout());
+      ["linearEvalX", "linearEvalY"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", () => updateLinearGraphReadout());
+      });
       ["quadraticGraphScale", "linearGraphScale"].forEach((id) => {
         document.getElementById(id).addEventListener("change", drawMathGraphs);
       });
