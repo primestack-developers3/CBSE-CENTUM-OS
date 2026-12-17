@@ -852,6 +852,8 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       background: var(--bg-elevated);
+      cursor: crosshair;
+      touch-action: none;
     }
 
     .linear-equation-controls {
@@ -1247,12 +1249,13 @@
                   <input type="range" id="sliderC" min="-100" max="100" step="1" value="-3" style="width:100%;" />
                 </div>
               </div>
-              <canvas id="mathsGraphCanvas" class="math-graph-canvas" role="img" aria-label="Graph of the selected quadratic equation"></canvas>
+              <canvas id="mathsGraphCanvas" class="math-graph-canvas" role="img" tabindex="0" aria-label="Quadratic graph. Click or drag to set the nearest x value; hold Shift to set x two."></canvas>
+              <p style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">Click or drag on the graph to update the nearest x-value; Shift-click or Shift-drag to set x₂.</p>
               <div class="graph-evaluate-control">
                 <span>Evaluate at:</span>
-                <label for="quadraticEvalX1">x₁</label>
+                <label for="quadraticEvalX1" style="color:#f59e0b;">x₁</label>
                 <input type="number" id="quadraticEvalX1" min="-100" max="100" step="any" value="2" />
-                <label for="quadraticEvalX2">x₂</label>
+                <label for="quadraticEvalX2" style="color:#10b981;">x₂</label>
                 <input type="number" id="quadraticEvalX2" min="-100" max="100" step="any" value="3" />
                 <output id="quadraticEvalOutput" aria-live="polite"></output>
               </div>
@@ -1292,13 +1295,14 @@
                   <label>c₂ <output id="linearC2Value">1</output><input type="range" id="linearC2" min="-100" max="100" step="1" value="1" aria-label="Equation 2 constant c" /></label>
                 </div>
               </div>
-              <canvas id="linearGraphCanvas" class="math-graph-canvas" role="img" aria-label="Graph of the selected pair of linear equations"></canvas>
+              <canvas id="linearGraphCanvas" class="math-graph-canvas" role="img" tabindex="0" aria-label="Pair of linear equations graph. Click or drag to set the test point x and y values."></canvas>
+              <p style="font-size:0.72rem; color:var(--text-muted); margin-top:6px;">Click or drag on the plane to set the test point (x, y).</p>
               <div class="graph-evaluate-control">
                 <span>Test point (x, y):</span>
                 <label for="linearEvalX">x</label>
                 <input type="number" id="linearEvalX" min="-100" max="100" step="any" value="2" />
                 <label for="linearEvalY">y</label>
-                <input type="number" id="linearEvalY" min="-100" max="100" step="any" value="1" />
+                <input type="number" id="linearEvalY" step="any" value="1" />
                 <output id="linearEvalOutput" aria-live="polite"></output>
               </div>
               <div id="linearGraphInfo" style="margin-top:8px; font-size:0.8rem; color:var(--accent-emerald); font-weight:600;" aria-live="polite"></div>
@@ -3591,7 +3595,25 @@
       ctx.fillStyle = isLight ? "#475569" : "#94a3b8";
       ctx.textAlign = "right";
       ctx.fillText("x", right, top - 5);
-      return { xRange, yMin, yMax };
+      return { xRange, yMin, yMax, left, right, top, bottom, mapX, mapY };
+    }
+
+    function drawGraphPoint(canvas, plane, x, y, color, radius) {
+      if (!plane || !Number.isFinite(x) || !Number.isFinite(y)) return;
+      if (x < -plane.xRange || x > plane.xRange || y < plane.yMin || y > plane.yMax) return;
+
+      const ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.beginPath();
+      ctx.arc(plane.mapX(x), plane.mapY(y), radius || 5, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = state.theme === "light" ? "#ffffff" : "#0d1324";
+      ctx.stroke();
+      ctx.restore();
     }
 
     function formatGraphValue(value) {
@@ -3611,7 +3633,11 @@
       const b = Number(document.getElementById("sliderB").value);
       const c = Number(document.getElementById("sliderC").value);
       const getY = (x) => a * x * x + b * x + c;
-      output.textContent = `y₁ (x₁ = ${formatGraphValue(x1)}) = ${formatGraphValue(getY(x1))}; y₂ (x₂ = ${formatGraphValue(x2)}) = ${formatGraphValue(getY(x2))}`;
+      const xRange = Number(document.getElementById("quadraticGraphScale").value);
+      const viewHint = (x) => Math.abs(x) <= xRange ? "" : " (outside graph view)";
+      output.textContent =
+        `y₁ (x₁ = ${formatGraphValue(x1)}) = ${formatGraphValue(getY(x1))}${viewHint(x1)}; ` +
+        `y₂ (x₂ = ${formatGraphValue(x2)}) = ${formatGraphValue(getY(x2))}${viewHint(x2)}`;
     }
 
     function drawQuadraticGraph() {
@@ -3635,7 +3661,7 @@
         yMax = Math.max(yMax, y);
       }
 
-      drawCoordinatePlane(canvas, xRange, yMin, yMax, (ctx, mapX, mapY, left, right) => {
+      const plane = drawCoordinatePlane(canvas, xRange, yMin, yMax, (ctx, mapX, mapY, left, right) => {
         ctx.strokeStyle = "#3b82f6";
         ctx.lineWidth = 2.5;
         ctx.beginPath();
@@ -3648,6 +3674,10 @@
         }
         ctx.stroke();
       });
+      const x1 = document.getElementById("quadraticEvalX1").valueAsNumber;
+      const x2 = document.getElementById("quadraticEvalX2").valueAsNumber;
+      drawGraphPoint(canvas, plane, x1, a * x1 * x1 + b * x1 + c, "#f59e0b");
+      drawGraphPoint(canvas, plane, x2, a * x2 * x2 + b * x2 + c, "#10b981");
 
       const disc = b * b - 4 * a * c;
       const nature =
@@ -3661,6 +3691,7 @@
       document.getElementById("graphDiscriminantInfo").textContent =
         `y = ${a}x² ${b >= 0 ? "+" : ""}${b}x ${c >= 0 ? "+" : ""}${c}  |  ${nature}`;
       updateQuadraticReadout();
+      return plane;
     }
 
     function getLinearGraphEquations() {
@@ -3706,9 +3737,12 @@
         const tolerance = 1e-8 * Math.max(1, Math.abs(leftSide), Math.abs(equation.c));
         return Math.abs(leftSide - equation.c) <= tolerance ? "on line" : "not on line";
       };
+      const viewHint = Math.abs(x) <= Number(document.getElementById("linearGraphScale").value)
+        ? ""
+        : " (point outside graph view; increase the scale)";
       output.textContent =
         `At x = ${formatGraphValue(x)}: Eq 1 gives y = ${getYAtX(lines[0])}; Eq 2 gives y = ${getYAtX(lines[1])}. ` +
-        `Point (${formatGraphValue(x)}, ${formatGraphValue(y)}): Eq 1 ${pointStatus(lines[0])}; Eq 2 ${pointStatus(lines[1])}.`;
+        `Point (${formatGraphValue(x)}, ${formatGraphValue(y)}): Eq 1 ${pointStatus(lines[0])}; Eq 2 ${pointStatus(lines[1])}${viewHint}.`;
     }
 
     function drawLinearGraph() {
@@ -3717,6 +3751,8 @@
 
       const equations = getLinearGraphEquations();
       const xRange = Number(document.getElementById("linearGraphScale").value);
+      const testX = document.getElementById("linearEvalX").valueAsNumber;
+      const testY = document.getElementById("linearEvalY").valueAsNumber;
       const valueIds = ["linearA1Value", "linearB1Value", "linearC1Value", "linearA2Value", "linearB2Value", "linearC2Value"];
       equations.forEach((equation, index) => {
         document.getElementById(valueIds[index * 3]).textContent = equation.a;
@@ -3735,6 +3771,10 @@
           });
         }
       });
+      if (Number.isFinite(testX) && Number.isFinite(testY) && Math.abs(testX) <= xRange) {
+        yMin = Math.min(yMin, testY);
+        yMax = Math.max(yMax, testY);
+      }
 
       const plane = drawCoordinatePlane(canvas, xRange, yMin, yMax, (ctx, mapX, mapY, left, right) => {
         const samples = Math.max(300, Math.ceil(right - left));
@@ -3785,21 +3825,7 @@
           const isVisible = x >= -plane.xRange && x <= plane.xRange && y >= plane.yMin && y <= plane.yMax;
           info.push(`Intersection: (${Number(x.toFixed(3))}, ${Number(y.toFixed(3))})${isVisible ? "" : " — outside the current view"}`);
           solutionText = `Solution: x = ${formatGraphValue(x)}, y = ${formatGraphValue(y)}`;
-          if (isVisible) {
-            const ctx = canvas.getContext("2d");
-            const dpr = window.devicePixelRatio || 1;
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const left = 48;
-            const right = canvas.clientWidth - 12;
-            const top = 14;
-            const bottom = canvas.clientHeight - 28;
-            const mapX = (pointX) => left + ((pointX + plane.xRange) / (2 * plane.xRange)) * (right - left);
-            const mapY = (pointY) => bottom - ((pointY - plane.yMin) / (plane.yMax - plane.yMin)) * (bottom - top);
-            ctx.fillStyle = "#f59e0b";
-            ctx.beginPath();
-            ctx.arc(mapX(x), mapY(y), 5, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          if (isVisible) drawGraphPoint(canvas, plane, x, y, "#f59e0b");
         } else if (first.a * second.c === second.a * first.c && first.b * second.c === second.b * first.c) {
           info.push("The lines coincide — infinitely many solutions.");
           solutionText = "Infinitely many solutions; there is no unique (x, y) pair.";
@@ -3811,6 +3837,11 @@
       document.getElementById("linearGraphInfo").textContent = info.join("  |  ");
       document.getElementById("linearSolutionOutput").textContent = solutionText;
       updateLinearGraphReadout(equations);
+      equations.forEach(({ a, b, c, color }) => {
+        if (b !== 0 && Number.isFinite(testX)) drawGraphPoint(canvas, plane, testX, (c - a * testX) / b, color, 4);
+      });
+      drawGraphPoint(canvas, plane, testX, testY, "#f59e0b", 6);
+      return plane;
     }
 
     function drawMathGraphs() {
@@ -4563,16 +4594,88 @@
         document.getElementById(id).addEventListener("input", drawQuadraticGraph);
       });
       ["quadraticEvalX1", "quadraticEvalX2"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", updateQuadraticReadout);
+        document.getElementById(id).addEventListener("input", drawQuadraticGraph);
       });
       ["linearEvalX", "linearEvalY"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", () => updateLinearGraphReadout());
+        document.getElementById(id).addEventListener("input", drawLinearGraph);
       });
       ["quadraticGraphScale", "linearGraphScale"].forEach((id) => {
         document.getElementById(id).addEventListener("change", drawMathGraphs);
       });
       ["linearA1", "linearB1", "linearC1", "linearA2", "linearB2", "linearC2"].forEach((id) => {
         document.getElementById(id).addEventListener("input", drawLinearGraph);
+      });
+      const quadraticCanvas = document.getElementById("mathsGraphCanvas");
+      let quadraticDragInput = null;
+      let quadraticDragPlane = null;
+      const updateQuadraticFromPointer = (event) => {
+        const rect = quadraticCanvas.getBoundingClientRect();
+        const pointerX = Math.max(quadraticDragPlane.left, Math.min(quadraticDragPlane.right, event.clientX - rect.left));
+        const x = ((pointerX - quadraticDragPlane.left) / (quadraticDragPlane.right - quadraticDragPlane.left)) * (2 * quadraticDragPlane.xRange) - quadraticDragPlane.xRange;
+        quadraticDragInput.value = formatGraphValue(x);
+        drawQuadraticGraph();
+      };
+      quadraticCanvas.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        const rect = quadraticCanvas.getBoundingClientRect();
+        const plane = drawQuadraticGraph();
+        const pointerX = event.clientX - rect.left;
+        const pointerY = event.clientY - rect.top;
+        if (!plane || pointerX < plane.left || pointerX > plane.right || pointerY < plane.top || pointerY > plane.bottom) return;
+
+        const x = ((pointerX - plane.left) / (plane.right - plane.left)) * (2 * plane.xRange) - plane.xRange;
+        const x1Input = document.getElementById("quadraticEvalX1");
+        const x2Input = document.getElementById("quadraticEvalX2");
+        const x1 = x1Input.valueAsNumber;
+        const x2 = x2Input.valueAsNumber;
+        if (event.shiftKey) quadraticDragInput = x2Input;
+        else if (!Number.isFinite(x1)) quadraticDragInput = x1Input;
+        else if (!Number.isFinite(x2)) quadraticDragInput = x2Input;
+        else quadraticDragInput = Math.abs(x - x1) <= Math.abs(x - x2) ? x1Input : x2Input;
+        quadraticDragPlane = plane;
+        quadraticCanvas.setPointerCapture(event.pointerId);
+        updateQuadraticFromPointer(event);
+      });
+      quadraticCanvas.addEventListener("pointermove", (event) => {
+        if (quadraticDragInput) updateQuadraticFromPointer(event);
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
+        quadraticCanvas.addEventListener(eventName, () => {
+          quadraticDragInput = null;
+          quadraticDragPlane = null;
+        });
+      });
+
+      const linearCanvas = document.getElementById("linearGraphCanvas");
+      let linearDragPlane = null;
+      const updateLinearFromPointer = (event) => {
+        const rect = linearCanvas.getBoundingClientRect();
+        const pointerX = Math.max(linearDragPlane.left, Math.min(linearDragPlane.right, event.clientX - rect.left));
+        const pointerY = Math.max(linearDragPlane.top, Math.min(linearDragPlane.bottom, event.clientY - rect.top));
+        const x = ((pointerX - linearDragPlane.left) / (linearDragPlane.right - linearDragPlane.left)) * (2 * linearDragPlane.xRange) - linearDragPlane.xRange;
+        const y = linearDragPlane.yMin + ((linearDragPlane.bottom - pointerY) / (linearDragPlane.bottom - linearDragPlane.top)) * (linearDragPlane.yMax - linearDragPlane.yMin);
+        document.getElementById("linearEvalX").value = formatGraphValue(x);
+        document.getElementById("linearEvalY").value = formatGraphValue(y);
+        drawLinearGraph();
+      };
+      linearCanvas.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        const rect = linearCanvas.getBoundingClientRect();
+        const plane = drawLinearGraph();
+        const pointerX = event.clientX - rect.left;
+        const pointerY = event.clientY - rect.top;
+        if (!plane || pointerX < plane.left || pointerX > plane.right || pointerY < plane.top || pointerY > plane.bottom) return;
+        linearDragPlane = plane;
+        linearCanvas.setPointerCapture(event.pointerId);
+        updateLinearFromPointer(event);
+      });
+      linearCanvas.addEventListener("pointermove", (event) => {
+        if (linearDragPlane) updateLinearFromPointer(event);
+      });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach((eventName) => {
+        linearCanvas.addEventListener(eventName, () => {
+          linearDragPlane = null;
+        });
       });
       document.querySelectorAll(".graph-fullscreen-btn").forEach((button) => {
         button.addEventListener("click", () => {
